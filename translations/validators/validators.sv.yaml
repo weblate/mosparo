@@ -8,3 +8,36 @@ password:
       notBlank: Vänligen ange ett lösenord.
       passwordMustMatch: Lösenordsfälten måste matcha.
       length: Ditt lösenord bör vara minst {{ limit }} tecken.
+tools:
+  import:
+    importFile:
+      correctFile: Ladda upp en giltig JSON-fil.
+  ruleTester:
+    chooseRuleOrRulePackages: Välj vad du vill testa, regler eller regelpaket.
+administration:
+  security:
+    backendAccess:
+      ownIpNotInAllowList: Din IP-adress är inte tillåten enligt tillåtelselistan. Lägg till din IP-adress i listan.
+ipAllowList:
+  itemInvalid: Posten '%item%' är inte en giltig IP-adress eller ett giltigt undernät.
+honeypotField:
+  nameHasInvalidCharacter: Använd endast bokstäver, siffror och bindestreck (-).
+securityGuideline:
+  asNumberNotNumeric: AS-numret är inte ett tal.
+  atLeastOneCriterionRequired: Säkerhetsriktlinjen kräver minst ett kriterium.
+  dynamicComplexityHigher: Den högsta komplexiteten måste vara större än eller lika med den normala komplexiteten.
+webCronJob:
+  webCronJobIntervalAtLeast5Minutes: Intervallet för webbens cron-jobb måste vara minst 5 minuter.
+  geoIpRefreshIntervalAtLeast1Day: Uppdateringsintervallet för GeoIP2 måste vara minst en dag.
+hosts:
+  hostContainsProtocol: Den här värden innehåller ett protokoll. Ange värden utan protokoll, till exempel example.com i stället för https://example.com.
+  hostContainsInvalidCharacter: Värden innehåller ogiltiga tecken. Endast bokstäver (a-z), siffror (0-9), bindestreck, punkter, kolon och asterisk (*) är tillåtna i det här fältet.
+settings:
+  mosparoName:
+    colonNotAllowed: Kolon (:) är inte tillåtet i namnet på mosparo-installationen.
+translation:
+  locale:
+    invalidFormat: Ange språkversionen i rätt format. Ange en språkkod med två tecken eller en kombination av språkkoden och landskoden.
+rulePackage:
+  source:
+    invalidAbsolutePath: Ange en absolut sökväg utan schema.
