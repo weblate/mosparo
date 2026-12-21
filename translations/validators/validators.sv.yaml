@@ -8,6 +8,10 @@ password:
       notBlank: Vänligen ange ett lösenord.
       passwordMustMatch: Lösenordsfälten måste matcha.
       length: Ditt lösenord bör vara minst {{ limit }} tecken.
+      tooWeak: Lösenordet är för svagt. Ett längre lösenord eller en lösenfras 
+        med flera slumpmässiga ord fungerar bäst.
+      compromised: Det här lösenordet har förekommit i kända dataläckor och får 
+        inte användas. Välj ett annat.
 tools:
   import:
     importFile:
@@ -51,3 +55,18 @@ translation:
 rulePackage:
   source:
     invalidAbsolutePath: Ange en absolut sökväg utan schema.
+authMethod:
+  form:
+    constraint:
+      notBlank: Välj en OIDC-klient.
+      chooseAction: Välj en av de tillgängliga åtgärderna.
+rules:
+  fieldRule:
+    value:
+      alreadyExists: Värdet finns redan i den valda regeln.
+      invalidFormat: Värdet är ogiltigt för den här typen av regelpost.
+oidcClient:
+  aliasHasInvalidCharacter: Använd endast bokstäver, siffror, bindestreck (-) 
+    och understreck (_).
+  aliasNotUnique: Aliaset måste vara unikt, men en annan klient använder samma 
+    alias.
