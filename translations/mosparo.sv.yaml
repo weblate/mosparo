@@ -1,11 +1,15 @@
 project:
-  backToList: Tillbaka till projekt
+  backToList: Tillbaka till projektlistan
   infoNoProjectAvailable: Inga projekt tillgängliga
   title: Projekt
   list:
     name: Namn
     status: Status
     actions: Åtgärder
+    projects: Projekt
+    last: Senaste
+    valid: Giltig
+    spam: Skräppost
   filter:
     dropdown: Filtrera listan över projekt
     options:
@@ -19,19 +23,1869 @@ project:
     goto: Gå till projektet
     delete: Ta bort projekt
     manage: Hantera projekt
+    settings: Inställningar
+    create: Skapa
   create:
     title: Skapa projekt
     message:
-      successfullyCreatedAndConfigured: Det nya projektet skapades och konfigurerades framgångsrikt.
+      successfullyCreatedAndConfigured: Det nya projektet skapades och konfigurerades.
   createWizard:
     design:
       title: Välj design
-      infoAdvancedMode: Efter guiden kan du växla till det avancerade eller osynliga läget i designinställningarna. Det avancerade läget låter dig anpassa designen exakt till din webbplats, medan det osynliga läget inte kommer att visa en synlig mosparo-ruta.
-      introStartWizard: Ditt projekt skapades framgångsrikt. För att börja använda den, välj design och fortsätt.
+      infoAdvancedMode: Efter guiden kan du växla till avancerat eller osynligt läge i designinställningarna. Det avancerade läget ger fler inställningar.
+      introStartWizard: Ditt projekt skapades. För att börja använda den, välj design och fortsätt.
     security:
       title: Aktivera säkerhetsfunktioner
+      introSecurity: Välj de säkerhetsfunktioner du vill aktivera.
+      infoSettings: Du kan aktivera, inaktivera eller ställa in säkerhetsfunktionerna i säkerhetsinställningarna efter guiden.
+    connection:
+      title: Anslutningsuppgifter
+      savedSuccessfully: Design- och säkerhetsinställningarna sparades. Projektet är nu klart att användas på en webbplats.
+      introConnection: För att använda mosparo på en webbplats måste du lägga till integration till webbplatsen och sedan ansluta webbplatsen med detta mosparo-projekt. För detta steg, kopiera och klistra in följande information i rätt fält i integrationen.
+      infoSettings: Efter denna guide kan du hitta dessa anslutningsuppgifter i projektinställningarna.
   infoCreateProjectOrRequestAccess: Skapa ett nytt projekt eller begär åtkomst till ett annat projekt.
+  searchTitle: Projekt för %searchQuery%
+  infoNoProjectsInThisGroup: Det finns inga projekt i denna grupp.
+  statistics:
+    dropdown: Visa statistik från
+    options:
+      disabled: Visa inte statistiken
+      showLastDay: Förr i tiden
+      showMultipleDays: '%days% dagar'
+    noDataInTimeRangeOneDay: Inga uppgifter under den senaste dagen
+    noDataInTimeRangeDays: Inga data under de senaste %days% dagarna
+  form:
+    name: Namn
+    description: Beskrivning
+    projectGroup: Projektgrupp
+    projectGroupHelp: Du kan använda projektgrupper för att organisera dina projekt. Välj den projektgrupp där du vill lagra projektet.
+    hosts: Värddatorer
+    hostsHelp: Dessa värdar används för att svara med rätt säkerhetshuvuden (CORS). En värd är en domän eller underdomän som är värd för webbplatsen, utan protokoll eller sökväg (till exempel example.com). Lägg till alla domäner och underdomäner som använder projektet och alla varianter (till exempel www.example.com och example.com). Du kan använda en asterisk (*) i början av värdnamnet som jokertecken (till exempel *.example.com). Vi rekommenderar att du använder asterisken som prefix och undviker ett generellt jokertecken för alla värdar.
+    status: Status
+    statusHelp: Aktivera eller inaktivera skräppostskontrollen. När den är inaktiverad loggar systemet alla inskickade formulär utan att blockera dem.
+    spamScore: skräppostpoäng
+    spamScoreHelp: Anger gränsvärdet för skräppost. Om ett inskickat formulär får ett högre värde bedöms det som skräppost.
+    statisticStorageLimit: Statistiklagring
+    statisticStorageLimitHelp: Definierar hur länge mosparo ska behålla statistiken i databasen. Alternativet har ingen anslutning till arkivområdet för inskickade formulär, varefter inskickade formulär raderas från databasen (14 dagar).
+    silentModeEnabled: Aktivera tystläge
+    silentModeEnabledHelp: Om läget är aktiverat godkänner mosparo alla formulär i gränssnittet. När serverdelen verifierar formuläret blockerar mosparo det vid behov så att serverdelen kan hantera situationen med användaren. I tyst läge passerar alla formulär serverdelen, vilket kan öka belastningen.
+    spamDataReturned: Lägg till skräppost detektionsdata till verifieringssvar
+    spamDataReturnedHelp: Om aktiverad, lägger verifierings API till skräppostdetekteringsdata till API-svaret. Med datan får du mer information om varför en inlämning var skräppost eller inte.
+    languageSource: Språkkälla
+    metadataAllowed: Tillåtna metadata
+    metadataAllowedHelp: Om aktiverad, accepterar validerings- och verifieringsAPI:erna metadata. Dessa metadata sparas i inskickningen. Med metadata kan du lagra ytterligare information som inte representerar ett formulärfält eller klientinformation.
+    metadataReturned: Lägg till metadata till verifieringssvar
+    metadataReturnedHelp: Om aktiverad, lägger verifierings-API till metadata till API-svaret.
+    apiDebugMode: Felsökningsläge för API
+    apiDebugModeHelp: Om API-felsökningsläget är aktiverat, returnerar verifierings API mer information om verifieringsprocessen. Informationen kan vara relevant för att förstå varför en verifiering misslyckades. Använd alternativet för att hjälpa till att integrera mosparo i formuläret.
+    verificationSimulationMode: Verifieringssimuleringsläge
+    verificationSimulationModeHelp: Du kan simulera verifieringen om verifieringssimulering är aktiverad. Öppna informationen om det inskickade formuläret och klicka på knappen längst upp till höger. Simuleringsverktyget visar hur förfrågan ska se ut och vilka data mosparo förväntar sig för att verifiera formuläret.
+  delete:
+    title: Ta bort projektet %projectName%
+    confirm: Vill du verkligen ta bort projektet %projectName%?
+    disconnectFirst: Se till att du har kopplat bort din webbplats eller integration med detta projekt innan du tar bort den.
+    message:
+      successfullyDeleted: Projektet %projectName% har tagits bort.
+    deleteRulePackages:
+      intro1: Det finns regelpaket som finns i det här projektet. Du kan inte ta bort projektet.
+      intro2: Ta först bort regelpaketen och ta sedan bort projektet.
+  roles:
+    reader: Läsare
+    editor: Redigerare
+    owner: Ägare
 header:
   noProjectsFound: Inga projekt hittades
   account: Konto
-  pleaseChoose: Vänligen välj…
+  pleaseChoose: Välj…
+projectGroup:
+  mainGroup: Huvudgrupp
+  action:
+    edit: Redigera grupp
+    delete: Ta bort grupp
+    openMainGroup: Gå tillbaka till huvudgruppen
+    openParentGroupName: Gå tillbaka till %name%
+    openParentGroup: Öppen överliggande grupp
+    openGroup: Öppna grupp
+    backToList: Tillbaka till projektlistan
+  create:
+    title: Skapa projektgrupp
+  edit:
+    title: Redigera projektgrupp %projectGroupName%
+  form:
+    name: Namn
+    description: Beskrivning
+    parentGroup: Modergrupp
+    tooltip:
+      activeGroup: Du redigerar den här gruppen.
+    message:
+      successfullySaved: Projektgruppen %projectGroupName% sparades.
+  delete:
+    title: Ta bort projektgruppen %projectGroupName%
+    confirm: Vill du verkligen ta bort projektgruppen %projectGroupName%?
+    reassignChildren: Alla projektgrupper och projekt i denna projektgrupp kommer automatiskt att tilldelas huvudprojektgruppen.
+    message:
+      successfullyDeleted: Projektgruppen %projectGroupName% togs bort.
+projectGroupSelector:
+  noGroupsAvailable: Inga grupper tillgängliga.
+  noProjectsAvailable: Inga projekt tillgängliga
+dashboard:
+  title: Översikt
+  dateRange:
+    dropdown: Välj synligt datumintervall
+  chart:
+    valid: Giltig
+    spam: Skräppost
+    delayed: Försenad
+    blocked: Blockerad
+    annotation:
+      statisticOnly: Endast statistik
+  submissions:
+    summary:
+      validSubmission: 1 giltig inlämning
+      validSubmissions: '%numberOfSubmissions% giltiga inskickade formulär'
+      spamSubmission: 1 spam-inlämning
+      spamSubmissions: '%numberOfSubmissions% spam-inskickade formulär'
+  requests:
+    title: Försenade eller blockerade framställningar
+    summary:
+      delayedRequest: 1 försenad begäran
+      delayedRequests: '%numberOfRequests% försenade förfrågningar'
+      blockedRequest: 1 blockerad begäran
+      blockedRequests: '%numberOfRequests% blockerade förfrågningar'
+rules:
+  title: Regler
+  fieldRule:
+    title: Fältregler
+    backToList: Tillbaka till fältregler
+    list:
+      name: Namn
+      type: Typ
+      status: Status
+      actions: Åtgärder
+    createChooseType:
+      title: Välj typ
+      intro: Välj typ av fältregel du vill skapa. Tillgängliga typer används för olika fält och kan inte ändras för en fältregel efteråt.
+    create:
+      title: Skapa fältregel
+      label:
+        ruleType: Regeltyp
+    edit:
+      title: Redigera fältregel %ruleName%
+    form:
+      ruleType: Typ av fältregel
+      rule:
+        title: Fältregler
+        name: Namn
+        description: Beskrivning
+        status: Status
+        spamRatingFactor: Faktor för skräppostpoäng
+        spamRatingFactorHelp: Med spam-klassificeringsfaktorn kan du definiera en faktor som stärker eller försvagar posterna i denna fältregel. Om värdet är större än 1.0, förstärks posterna, om värdet är mindre än 1.0, blir posterna försvagade.
+      status:
+        unsavedChanges: '%counter% ändringar som inte sparats'
+        savingChanges: Spara %counter%- ändringar
+        nothingToSave: Inget att spara
+        savingFailed: Spara misslyckades
+        savingFailedTooltip: Ändringarna kunde inte sparas. mosparo kommer att försöka automatiskt. Om problemet kvarstår, notera dina osparade ändringar innan du laddar om sidan, eftersom de kommer att gå förlorade.
+      items:
+        title: Poster
+        type: Typ
+        value: Värde
+        rating: poäng
+      filter:
+        title: Filtrera objekt
+        useWildcard: Använd %wildcard% som jokertecken.
+        itemSpamRating: Poängens skräppostpoäng
+      noItemsInTable:
+        title: Inga objekt ännu
+        text: Denna fältregel innehåller ännu inga objekt.
+      nothingFound:
+        title: Inget hittades
+        text: Det finns inga objekt som matchar ditt filter.
+      addMultipleItems:
+        type: Typ
+        items: Poster
+        itemsHelp: Lägg till ett objekt per rad.
+        rating: poäng
+        ratingHelp: Om inte, är standardpoänget 1.0. Om poänget är satt till 0.0, kommer objekten inte att klassificeras som skräppostobjekt.
+      modal:
+        importTxtFile:
+          title: Importera textfil
+          file: Fil
+          fileHelp: Välj den textfil (*.txt) du vill importera från din dator.
+          action: Importera fil
+        importCsvFile:
+          title: Importera CSV- fil
+          file: Fil
+          fileHelp: Välj CSV-filen (*.csv) som du vill importera från din dator.
+          action: Importera fil
+        addingItems:
+          title: Lägga till objekt
+          messageCompleted: Den angivna datan har behandlats. Se sammanfattningen av de tillagda, överhoppade och ogiltiga objekten ovan. Du kan stänga fönstret nu.
+          progress:
+            dataProcessed: Bearbetade uppgifter
+            processingPleaseWait: Bearbetningsdata…
+            processingStats: Bearbetad %processedBytes% av %totalBytes%
+            abortHint: Om du stänger fönstret, kommer processen att upphöra, och du måste börja om senare.
+          summary:
+            addedLabel: Tillagd
+            addedTooltip: Dessa punkter läggs till regeln.
+            skippedLabel: Hoppade över
+            skippedTooltip: Dessa objekt finns redan, så importprocessen hoppade över dem.
+            invalidLabel: Ogiltig
+            invalidTooltip: Ogiltiga objekt, till exempel när objekttypen inte finns eller värdet är i fel format.
+        deleteSelectedItems:
+          title: Ta bort markerade objekt
+          confirm: Vill du verkligen ta bort valda %counter% regelobjekt?
+          confirmOne: Vill du verkligen ta bort det markerade regelobjektet?
+          confirmDelete: Ja, ta bort objekten
+          progress:
+            deletingPleaseWait: '- Jag tar bort saker.'
+    delete:
+      title: Ta bort fältregel %ruleName%
+      confirm: Vill du verkligen ta bort fältregeln %ruleName%?
+      message:
+        successfullyDeleted: Fältregeln %ruleName% togs bort.
+    filter:
+      dropdown: Filtrera listan över regler
+      options:
+        all: Visa alla
+    type:
+      domain:
+        title: Domän
+        shortIntro: Tillåter att filtrera efter specifika domäner
+        intro: Typen domänregler tillåter att filtrera efter domäner.
+        label: Domän
+        placeholder: example.com
+        domain:
+          title: Domän
+          intro: Ange en domän som inte får skicka in ett brev. Om du skriver in en domän fångar den också alla e-postadresser med den här domänen.
+      email:
+        title: E-post
+        shortIntro: Tillåter att filtrera med specifika e-postadresser
+        intro: Typen av e-postregel tillåter att filtrera efter e-postadresser.
+        label: E-postadress
+        placeholder: info@example.com
+        email:
+          title: E-postadress
+          intro: Ange en e-postadress som inte får lämna in en ansökan.
+      ipAddress:
+        title: IP-adress
+        shortIntro: Tillåter att filtrera med IP-adresser och undernät
+        intro: IP-adressregeln tillåter att filtrera för IP-adresser eller undernät.
+        label: IP-adress/Subnät
+        placeholder: 0.0.0.0
+        ipAddress:
+          title: IP-adress
+          intro: Ange en IP-adress som inte får lämna in några synpunkter.
+        subnet:
+          title: Delnät
+          intro: Ange ett undernät med mask som inte får lämna in några synpunkter.
+      provider:
+        title: Leverantör
+        shortIntro: Tillåter att filtrera efter leverantör specifik information
+        intro: Leverantörsregeln typ gör det möjligt att filtrera för AS-nummer och landskoder.
+        infoGeoip2: För att använda leverantörstypen krävs det att konfigurera MindMax GeoLite2-databasen, annars kommer leverantörens objekt inte att ha någon effekt.
+        label: AS-nummer/land
+        action:
+          configureGeoip2: GeoIP2-inställning
+        asNumber:
+          title: AS-nummer
+          intro: Ange ett AS- nummer som inte får lämna in några inskickade formulär. Alla IP-adresser som tillhör det här AS- numret blockeras.
+        country:
+          title: Land
+          intro: Ange en ISO-landskod som inte får lämna in några inskickade formulär. Alla IP-adresser som är registrerade i det här landet kommer att markeras som skräppost.
+          infoCountryBlock: Om du lägger till ett land i regeln kan ingen från landet skicka in formulär. Det kan även blockera riktiga användare. Var försiktig med detta alternativ. En IP-adress kan aldrig säkert knytas till rätt land.
+      unicodeBlock:
+        title: Unicode-block
+        shortIntro: Filtrerar inmatningen baserat på de tecken som används.
+        intro: Typen Unicode block regel gör det möjligt att utvärdera användningen av vissa tecken.
+        label: Unicode-block
+        block:
+          title: Blockering
+          intro: Välj ett av blocken som ska vara poängsatt i enlighet med detta under inmatningen. Skriv sedan in motsvarande poäng.
+          hintExtended: Observera att det finns tillägg och tillägg till vissa block, som också måste läggas till som regel.
+          explanationCounting: I valideringen räknas varje block bara en gång, även om flera tecken från ett block användes.
+          exampleCounting: Antag att du skriver in en regelpost med "Smileys" blocket med en poäng på 3 poäng. I en inlämning använder användaren 5 smileys. inskickade formulär är nu poängsatt med 3 poäng eftersom en smiley användes.
+      userAgent:
+        title: Användaragent
+        shortIntro: Tillåter att filtrera med specifika ord eller mönster i användaragenten
+        intro: användaragentens regeltyp gör det möjligt att filtrera efter ord och reguljära uttrycksmönster i användarens användaragent.
+        label: Användaragent (Word/Pattern)
+        text:
+          title: Text
+          intro: Skriv in ett ord som ska klassas som skräppost. Du kan använda stjärnan %star% som jokertecken. Den matchande funktionen söker efter %value%, så du behöver inte lägga till jokertecken i början eller i slutet av värdet.
+        regex:
+          title: Reguljärt uttryck
+          intro: Skriv in ett reguljärt uttrycksmönster som matchar ett ord som inte tillåts. Mönstret måste följa PHP Regular Expression- kraven.
+          validation:
+            invalidRegexPattern: 'Det inskrivna mönstret är ogiltigt. Fel: %error%'
+      website:
+        title: Webbplats
+        shortIntro: Tillåter att filtrera genom specifika webbplatser
+        intro: Webbsite regeltypen tillåter att filtrera för webbadresser.
+        label: Webbadress/domän
+        placeholder: https://example.com
+        url:
+          title: Webbadress
+          intro: Ange en webbadress som inte får skicka in en ansökan.
+          infoProtocol: Det rekommenderas att starta webbadressen med schemat eller med två snedstreck för schemaoberoende webbadresser. Om värdet inte börjar med schemat, kan regeln matcha fel webbadresser. mosparo matchar webbadresserna schema-oberoende.
+      word:
+        title: Ord
+        shortIntro: Tillåter att filtrera med specifika ord eller mönster
+        intro: Ordregeln typ tillåter att filtrera för ord och reguljära uttrycksmönster.
+        label: Ord/Pattern
+        text:
+          title: Text
+          intro: Skriv in ett ord som ska klassas som skräppost. Du kan använda stjärnan %star% som jokertecken. Den matchande funktionen söker efter %value%, så du behöver inte lägga till jokertecken i början eller i slutet av värdet.
+        wExact:
+          title: Exakt ord
+          intro: Ange ett ord som ska matchas exakt. Ordet måste avgränsas av ett icke-ordtecken, till exempel en punkt eller ett kommatecken, eller stå i början eller slutet av värdet. Ett ord inuti ett annat ord matchas inte. Till exempel matchar "data" inte "database".
+        wFull:
+          title: Hela fältet
+          intro: Skriv in det fulla värdet av ett fält som ska klassas som skräppost. Du kan använda den här typen för att matcha hela innehållet i ett fält, till exempel för att matcha hela innehållet i ett namnfält. Utrymmen runt innehållet ignoreras.
+        regex:
+          title: Reguljärt uttryck
+          intro: Skriv in ett reguljärt uttrycksmönster som matchar ett ord som inte tillåts. Mönstret måste följa PHP Regular Expression- kraven.
+          validation:
+            invalidRegexPattern: 'Det inskrivna mönstret är ogiltigt. Fel: %error%'
+      rating:
+        title: poäng
+        intro: I poängsfältet kan du definiera ett objekts vikt. Om du anger ett positivt tal, kan du tilldela ett högre värde till ett objekt. Om du anger ett negativt tal, minskar objektet det totala antalet poäng.
+        infoCalculationMethod: Värdet på skräppostpoänget beräknas genom att multiplicera postpoänget och den klassificeringsfaktor för skräppost som definieras i regeln.
+        infoDefaultAndDataType: poänget är ett flytnummer från %minValue% till %maxValue%. Om ingen poäng definieras är standardpoänget %one%.
+        infoValueEqualZero: Om poänget är satt till %zero%, kommer objektet inte att upptäckas som skräppost eftersom värdet för skräppostpoänget kommer att vara %zero% i alla fall.
+        placeholder: poäng
+  submissionRule:
+    title: Regler för inskickade formulär
+    backToList: Tillbaka till regler för inskickade formulär
+    list:
+      name: Namn
+      status: Status
+      actions: Åtgärder
+    configure:
+      title: Anpassa regel %ruleName%
+    form:
+      enableRule: Aktivera regel
+      rating: poäng
+      ratingHelp: Ange antalet poäng som denna regel ska lägga till i inskickade formulär om den matchar ditt inlämning. poänget läggs till i inskickade formulär en gång, inte per fält.
+      message:
+        successfullySaved: inskickade formuläregeln räddades.
+submissionRule:
+  randomValues:
+    title: Slumpmässiga värden
+    summary: Upptäcker slumpmässiga värden i ett eller flera formulärfält.
+    description: Den här regeln för inlämning av uppgifter identifierar slumpmässiga värden i ett eller flera fält i formuläret. De slumpmässiga värdena är vanligtvis 15 tecken långa och består av tecken och siffror, men innehåller inte någon giltig information.
+    field:
+      numberOfMatchingFields: Antal matchande fält
+      numberOfMatchingFieldsHelp: Ange hur många fält i formuläret som måste innehålla ett sådant slumpmässigt värde för att matcha denna inskickningsregel.
+      matchTextarea: Matcha textområde
+      matchTextareaHelp: Textområdesfält kan normalt innehålla slumpmässiga värden, till exempel om någon lägger till en webbadress till textområdet. Med det här alternativet kan du aktivera regeln om inlämning även för textområden.
+      numberOfRandomCharacters: Antal tecken som ska matchas
+      numberOfRandomCharactersHelp: Normalt är dessa slumpmässiga värden 15 eller fler tecken långa. Om du har slumpmässiga värden med färre än 15 tecken, kan du justera regellogiken med den här inställningen. Men var medveten om att ett tal för lågt kan matcha andra saker, som namn.
+      requireBothCases: Kräver små bokstäver och stora bokstäver
+      requireBothCasesHelp: De slumpmässiga värdena innehåller normalt både stora och små bokstäver samt siffror. Regeln matchar därför bara om båda förekommer i strängen. Inaktivera alternativet för att matcha oavsett skiftläge.
+rulePackage:
+  title: Regelpaket
+  backToList: Tillbaka till regelpaket
+  message:
+    errorWhileUpdating: 'Ett fel uppstod vid uppdatering av regelpaketet:'
+    errorWhileUpdatingWithoutReason: Ett fel uppstod vid uppdatering av regelpaketet. Webbadressen kanske är ogiltig, servern svarade inte i tid, eller det finns ett annat generellt problem med regelpaketet. Be en administratör om mer information.
+  list:
+    name: Namn
+    type: Typ
+    status: Status
+    refreshedAt: Uppfriskande vid
+    updatedAt: Uppdaterad på
+    actions: Åtgärder
+  addChooseType:
+    title: Välj typ
+    intro: Välj vilken typ av regelpaket du vill lägga till. Du kan välja mellan automatiska och manuella typer. De automatiska typerna uppdaterar regelpaketet automatiskt, medan de manuella måste uppdateras med externa åtgärder eller verktyg.
+  add:
+    title: Lägg till regelpaket
+  edit:
+    title: Redigera regelpaket %rulePackageName%
+  form:
+    name: Namn
+    sourceUrl: Källans webbadress
+    sourceUrlHelp: Ange webbadressen från vilken mosparo kan ladda ner regelpaketet.
+    sourceFile: Källfil
+    sourceFileHelp: Ange den absoluta sökvägen för filen där regelpaketet lagras.
+    status: Status
+    spamRatingFactor: Faktor för skräppostpoäng
+    spamRatingFactorHelp: Med spam-klassificeringsfaktorn kan du definiera en faktor som stärker eller försvagar alla regler i regelpaketet. Om värdet är större än 1.0, kommer reglerna att stärkas, om värdet är mindre än 1.0, kommer reglerna att försvagas.
+    message:
+      successfullySaved: Regelpaketet sparades.
+  view:
+    title: Visa regelpaket %rulePackageName%
+    details:
+      title: Uppgifter om regelpaketet
+      source: Källa
+      sourceManualImport: Manuell import
+      status: Status
+      spamRatingFactor: Faktor för skräppostpoäng
+      lastRefreshedAt: Senast uppfriskad vid
+      lastUpdatedAt: Senast uppdaterad på
+      numberOfIncludedRules: Antal regler som ingår
+      importFirstTitle: Importregler paket först
+      importFirst: Det här regelpaketet innehåller inga data. Importera regelpaketets data manuellt.
+      noRulePackageCache: Det finns ingen regelpaketcache lagrad för regelpaketet. Det betyder att nedladdningen inte var framgångsrik eller något annat gick fel.
+    includedRules:
+      title: Inkluderade fältregler
+      ruleDetails: Information om fältregeln
+      name: Namn
+      description: Beskrivning
+      spamRatingFactor: Faktor för skräppostpoäng
+      items: Poster
+      type: Typ
+      value: Värde
+      rating: poäng
+    list:
+      fieldRules:
+        name: Namn
+        type: Typ
+        numberOfRuleItems: Antal poster
+        spamRatingFactor: Faktor för skräppostpoäng
+        actions: Åtgärder
+      fieldRuleItems:
+        type: Typ
+        value: Värde
+        spamRatingFactor: Faktor för skräppostpoäng
+    howtoImport:
+      title: Hur man importerar
+      intro: Det här regelpaketet är en pakettyp som importeras manuellt. Det betyder att du måste importera regelpaketdata för regelpaketet. Annars är regelpaketet tomt och förhindrar inte spam.
+      arguments:
+        required: Krävs
+        value: Värde
+        description: Beskrivning
+      cli:
+        intro: Använd följande kommando för att importera regelpaketet via CLI. Ett av argumenten %codeArgFile% eller %codeArgInput% krävs.
+        infoAdjustPaths: Kom ihåg att justera sökvägarna till PHP-binären och kommandot mosparo CLI. Din hosting leverantörs dokumentation ger vanligtvis mer information om denna del.
+        arguments:
+          descriptionProjectId: Anger projekt-ID för regelpaketet.
+          descriptionRulePackageId: Anger regelpaketets ID.
+          descriptionFile: Anger sökvägen till regelpaketfilen.
+          descriptionInput: Kommandot läser regelpaketets innehåll från standardinmatningen om det är inställt.
+          descriptionHash: Om kommandot ska verifiera hash av regelpaketet, ange SHA256 hash med detta argument.
+      api:
+        intro: Importera regelpaketets innehåll med hjälp av mosparo API. Du kan använda API:et direkt eller använda en av våra API-klienter, eller så kan du också använda mosparo RPG (Regular Package Generator) för att bygga och importera regelpaketets innehåll.
+        introSecond: Nedan är den viktigaste informationen om API:et och ett exempel om du vill använda regelpaketet med mosparo RPG. Läs mer om de olika alternativen i vår dokumentation.
+        endpoint:
+          title: Slutpunkt
+        arguments:
+          descriptionRulePackageId: Anger regelpaketets ID.
+          descriptionRulePackageContent: Anger innehållet i regelpaketet.
+          descriptionRulePackageHash: För att verifiera hash innan innehållet importeras, ange SHA256 hash med detta argument.
+        example:
+          intro: Det här exemplet visar inställningen som krävs för mosparo RPG- profilen. Se dokumentationen för andra alternativ.
+    fieldRule:
+      title: Visa fältregel %ruleName%
+      details:
+        title: Information om fältregeln
+        name: Namn
+        type: Typ
+        spamRatingFactor: Faktor för skräppostpoäng
+      items:
+        title: Blandade poster
+      backToRulePackage: Tillbaka till regelpaketet
+  updateCache:
+    title: Uppdatera cache
+    intro:
+      all: För att använda regelpaketen måste de importeras. För det här skapar mosparo en lokal cache med innehållet i varje regelpaket. Beroende på regelpaketens storlek kan det ta ett ögonblick.
+      one: För att använda regelpaketet måste det importeras. För det här skapar mosparo en lokal cache med regelpaketets innehåll. Beroende på regelpaketets storlek kan det ta ett ögonblick.
+    hintCronjob: Du kan automatisera detta steg genom att använda cron jobb. Du kan hitta mer om det i %linkStart% mosparos dokumentation %linkEnd%.
+    alert:
+      doNotLeave: Lämna inte denna sida medan processen är klar. Om du lämnar den här sidan kommer processen att upphöra, och cachen kommer inte att vara uppdaterad.
+      processCompleted: Processen är klar. Du kan lämna denna sida nu.
+    progress:
+      rulePackage: Regelpaket
+      status: Status
+      progress: Förlopp
+    status:
+      pleaseWait: Vänta...
+      importing: Importerar...
+      cleanup: Städa upp...
+      completed: Färdig
+      upToDate: Uppdaterad
+      tooSoon: För tidigt
+      failed: Misslyckades
+  delete:
+    title: Ta bort regelpaketet %rulePackageName%
+    confirm: Vill du verkligen ta bort regelpaketet %rulePackageName%?
+    process:
+      title: Radera regelpaketet %rulePackageName%
+      intro: Vänta medan mosparo tar bort regelpaketet. Det kan ta ett tag, beroende på regelpaketets storlek.
+      alert:
+        doNotLeave: Lämna inte denna sida medan processen är avslutad. Om du lämnar den här sidan, kommer processen att upphöra, och regelpaketet kan inte tas bort.
+        processCompleted: Regelpaketet är borttaget. Du kan lämna sidan nu.
+    message:
+      successfullyDeleted: Regelpaketet %rulePackageName% togs bort.
+submission:
+  title: Inskickade formulär
+  backToList: Tillbaka till inskickade formulär
+  submitTokenMissing: Skicka in token saknas
+  list:
+    id: ID
+    page: Sida
+    spam: Skräppost
+    verification: Verifiering
+    ipAddress: IP-adress
+    spamRating: Skräppostpoäng
+    submittedAt: Inskickat
+    valid: Giltig
+    verifiedAt: Verifierat
+    actions: Åtgärder
+  filter:
+    dropdown: Filtrera listan över inskickade formulär
+    options:
+      all: Alla inskickade formulär
+      spam: inskickade formulär
+      valid: Giltiga inskickade formulär
+  view:
+    title: Inskickat formulär %submissionId%
+    goToDetails: Detaljer
+    action:
+      goToNewerSubmission: Nyare
+      goToOlderSubmission: Äldre
+      openVerificationIssues: Kontrollfrågor
+      openVerificationSimulation: Verifieringssimulering
+    actionDescription:
+      goToNewerSubmission: Gå till nyare inlämning
+      goToOlderSubmission: Gå till äldre inlämning
+    spam:
+      title: Skräppost
+      isSpam: Är skräppost
+      spamRating: skräppostpoäng
+      submittedAt: Inskickat
+    verification:
+      title: Kontroll
+      isValid: Är giltigt
+      verifiedAt: Verifierat
+      minimumTime:
+        requiredTime: Tid som krävs
+        timeDifferenceInSeconds: '%seconds% sekunder'
+    source:
+      title: Källa
+      pageTitle: Sidrubrik
+      pageUrl: Sidans webbadress
+      formActionUrl: Webbadress för formuläråtgärd
+      formId: Formulär för ansökan
+      requestedAt: Begärt
+    ignoredFields:
+      title: Ignorerade fält
+      intro: Följande fält skickades inte på grund av deras fälttyp (t.ex. lösenord eller filuppladdningsfält).
+    data:
+      value: Värde
+      rating: poäng
+      points: '%totalPoints% poäng'
+      fieldMustBeEmpty: Fältet måste vara tomt
+      formData:
+        title: Formuläruppgifter
+        honeypot: honungsfälla
+        valid: Kontroll lyckades
+        invalid: Verifiering misslyckades
+        notVerified: Inte verifierad
+        hasPoints: Poäng
+      metadata:
+        title: Metadata
+        noMetadataAvailable: Inga metadata tillgängliga
+      client:
+        title: Klient
+        ipAddress: IP-adress
+        userAgent: Användaragent
+        asNumber: AS-nummer
+        asOrganization: AS-organisation
+        country: Land
+    generalVerifications:
+      title: Allmänna kontroller
+      features:
+        proofOfWork: Bevis på arbete
+        minimumTime: Minimitid
+        equalSubmissions: Lika möjligheter
+      minimumTime:
+        title: Formuläret skickades in för snabbt
+        text: Formuläret skickades in för snabbt. Det tog bara %seconds% sekunder att fylla i, vilket är kortare än minimitiden på %minimumTimeSeconds% sekunder.
+        minimumTime: 'Minimitid:'
+        measuredTime: 'Uppmätt tid:'
+      proofOfWork:
+        title: Otillräckligt bevis på arbete
+        text: mosparo fick fel resultat för bevis på arbetsverifikationsmetod. Det betyder vanligtvis att någon försökte kringgå beviset för arbetsmekanism.
+        expectedHash: 'Förväntad hasch:'
+        generatedHash: 'Genererad hash:'
+      equalSubmissions:
+        title: För många lika inskickade formulär
+        text: Denna inlämning är lika med tidigare inskickade formulär. mosparo hittade %actualNumberOfEqualSubmissions% lika inskickade formulär inom det inställda tidsintervallet, mer än det tillåtna antalet %allowedNumberOfEqualSubmissions% lika inskickade formulär.
+        maximumAllowed: 'Högsta tillåtna:'
+        counted: 'Räknat:'
+    verificationIssues:
+      title: Kontrollfrågor
+      intro: Följande frågor upptäcktes under verifieringen av ansökan. Informationen kan vara till hjälp om du vill förstå varför en inlämning avvisades.
+      labels:
+        fieldIssue: Fält %name%
+        generalIssue: Allmän fråga
+        errorMessage: Felmeddelande
+        message: Meddelande
+        debugInformation: Felsökningsinformation
+    verificationSimulation:
+      title: Verifieringssimulering
+      intro: Verifieringssimuleringen visar vilka data mosparo accepterar för verifieringsprocessen. Du kan jämföra de visade uppgifterna med de data som din verifieringsprocess genererar för att hitta eventuella problem.
+      buttons:
+        customIntegration: Anpassad integration
+        apiDocumentation: API-dokumentation
+      errors:
+        noValidationToken: Verifieringssimuleringen är omöjlig eftersom ingen valideringssymbol lagras för denna inlämning. Det betyder att data i formuläret inte klarade mosparo-valideringen, vilket gör verifieringen omöjlig.
+      info:
+        authorizationHeader: Behörighetshuvudet måste vara Base64-kodat.
+      labels:
+        formData: Formuläruppgifter
+        submitToken: Skicka in token
+        validationToken: Valideringstecken
+        preparedFormData: Beredda formuläruppgifter
+        hashedFormData: Uppgifter om hashformulär
+        formDataJson: Formuläruppgifter som JSON
+        privateKey: Privat nyckel
+        formDataSignature: Formulär för datasignatur
+        validationSignature: Valideringssignatur
+        validationAndFormDataSignature: Validering och formulär för datasignatur
+        verificationSignature: Kontrollsignatur
+        apiEndpoint: API-slutpunkt
+        requestData: Uppgifter om begäran
+        apiEndpointAndRequestDataJson: API-slutpunkt och begäran data
+        requestSignature: Begäran om underskrift
+        authorization: Godkännande
+        username: Användarnamn
+        password: Lösenord
+        method: Metod
+        headers: Huvuden
+        postData: Postuppgifter
+        response: Svar
+      hints:
+        formData: Formuläret uppgifter som lämnas av din blankett.
+        submitToken: Skicka in token från steg 1.
+        validationToken: Valideringssymbol från steg 1.
+        preparedFormData: Formulärdata från steg 1 efter beredningen.
+        hashedFormData: Hasherna för de förberedda formulärdata från steg 2.
+        privateKey: Privat nyckel från projektet.
+        publicKey: Allmän nyckel från projektet.
+        formDataJson: Hastade formdata från steg 3 som JSON sträng.
+        validationSignature: Valideringssignatur från steg 5.
+        formDataSignature: Formulär för datasignatur från steg 4.
+        hashedFormDataPlain: Hastade formulärdata från steg 3.
+        apiEndpoint: Verifierings-API-slutmålet.
+        requestSignature: Begär underskrift från steg 8.
+        requestDataJson: Begär data från steg 7 som JSON sträng.
+        verificationSignature: Verifieringssignatur från steg 6.
+        requestDataPlain: Begär uppgifter från steg 7.
+        response: Svar från API:et.
+      sections:
+        one:
+          title: 'Steg 1: Extrahera in- och valideringssymbol'
+          intro: För att verifiera en inlämning måste du känna till den inskickade token, som identifierar en inlämning, och valideringssymbolen, som bevisar giltigheten av inskickningen. Extrahera dessa två polletter från formuläret data.
+        two:
+          title: 'Steg 2: Förbered formulärdata'
+          intro: Innan du skickar data till verifierings-API:et måste du förbereda formulärdata. Fälten för mosparo (som börjar med %codeStart%_mosparo_%codeEnd%) måste tas bort. Ersätt sedan alla CRLF-radbrytningar med LF-radbrytningar och ändra alla fältnamn till gemener. Sortera formulärdata efter namn i alfabetisk ordning (A–Z).
+        three:
+          title: 'Steg 3: Generera hascherna'
+          intro: För verifieringen ska mosparo förutom blankettdata som SHA256 hash. För detta ska SHA256 hash för blankettdata beräknas.
+        four:
+          title: 'Steg 4: Skapa formulärdatasignatur'
+          intro: Du måste skapa blankettdatas signatur för att säkerställa att ingenting har manipulerat formulärdata. Signaturen är en HMAC SHA256 hash av formuläret data hashes (Steg 2), kodad som JSON. Använd den privata nyckeln i projektet som nyckel.
+        five:
+          title: 'Steg 5: Generera valideringssignatur'
+          intro: Använd valideringssymbolen, som du extraherade från formulärdata i det första steget, och generera signaturen av den. Signaturen är en HMAC SHA256 hash av valideringssymbolen. Använd den privata nyckeln i projektet som nyckel.
+        six:
+          title: 'Steg 6: Generera verifieringssignatur'
+          intro: Kombinera valideringen och formuläret datasignatur och skapa verifieringssignaturen. Signaturen är en HMAC SHA256 hash som kombinerar validering och form datasignaturer. Använd den privata nyckeln i projektet som nyckel.
+        seven:
+          title: 'Steg 7: Samla in begärande uppgifter'
+          intro: När all data samlas in och signaturerna och hasherna har genererats är det dags att skicka den till API:et för verifiering. För det, samla in följande information.
+        eight:
+          title: 'Steg 8: Generera namnteckning för begäran'
+          intro: För att säkerställa att förfrågan är giltig måste du skapa dess signatur. Konvertera först förfrågans data till en JSON-sträng. Kombinera API-slutpunkten med JSON-strängen och beräkna HMAC SHA256-hashvärdet för strängen med projektets privata nyckel som nyckel.
+        nine:
+          title: 'Steg 9: Skicka API-förfrågan'
+          intro: Alla data samlades in och förbereddes. Nu kan du skicka data till API:et.
+        ten:
+          title: 'Steg 10: Kontrollera svaret'
+          intro: mosparo besvarar ditt API-anrop med en JSON-sträng. Avkoda strängen och kontrollera att nyckeln %codeStart%valid%codeEnd% finns och är satt till %codeStart%true%codeEnd%. Kontrollera sedan att nyckeln %codeStart%verificationSignature%codeEnd% också är angiven och motsvarar verifieringssignaturen från steg 6. Då är svaret giltigt.
+    ratingDetails:
+      title: poängsuppgifter
+      origin: Ursprungs
+      details: Detaljer
+      rating: poäng
+      submissionRules: Regler för inskickade formulär
+      fieldRules: Fältregler
+      total: Totalt
+settings:
+  title: Projektinställningar
+  backToSettings: Tillbaka till inställningar
+  general:
+    title: Allmänna inställningar
+    message:
+      successfullySaved: Inställningarna sparades.
+    action:
+      reissueApiKeys: Återutge API-nycklar
+      reissue: Återutgivning
+    help:
+      integrateMosparo: Integrera mosparo
+    connectionDetails:
+      title: Anslutningsuppgifter
+      host: Värd
+      uuid: Unikt identifieringsnummer
+    apiKeys:
+      title: API-nycklar
+      publicKey: Publik nyckel
+      privateKey: Privat nyckel
+      reissueApiKeys:
+        title: Återutge API-nycklar
+        confirm: Vill du verkligen skapa nya API-nycklar för projektet %projectName%?
+        message:
+          successfullyReissued: API-nycklarna återutgavs.
+          errorOnlyOwner: Endast en ägare av projektet kan återutge API-nycklarna.
+  advanced:
+    title: Avancerade inställningar
+    subtitle:
+      spamDetectionOptions: Alternativ för att upptäcka skräppost
+      statisticsOptions: Statistikalternativ
+      languageOptions: Språkalternativ
+      metadataOptions: Alternativ för metadata
+      developerOptions: Utvecklarealternativ
+    apiDebugMode:
+      intro: API-felsökningsläget kan ge en angripare några tips om ditt projekt. API-felsökningsläget bör därför endast användas för utvecklingsändamål i utvecklingsmiljöer.
+      reissue: Om du aktiverat API-felsökningsläge för ett produktivt projekt, vänligen %linkStart% återutge API-tangenterna %linkEnd%.
+  projectMember:
+    title: Projektmedlemmar
+    backToList: Tillbaka till projektmedlemmar
+    list:
+      user: Användare
+      role: Roll
+      actions: Åtgärder
+    add:
+      title: Lägg till projektmedlem
+    edit:
+      title: Redigera projektmedlem %projectMemberName%
+    form:
+      email: E-postadress
+      role: Roll
+      message:
+        successfullySaved: Projektmedlemmen har sparats.
+        errorUserNotFound: Användaren hittades inte.
+        errorUserAlreadyMember: Användaren är redan medlem i detta projekt.
+        errorNeedsOwner: Projektet behöver minst en ägare.
+    delete:
+      title: Ta bort projektmedlem %projectMemberName%
+      confirm: Vill du verkligen ta bort projektmedlemmen %projectMemberName%?
+      message:
+        successfullyRemoved: Projektmedlemmen %projectMemberName% har tagits bort från projektet.
+  security:
+    title: Säkerhet
+    backToSecurity: Tillbaka till säkerhetsinställningar
+    generalSecuritySettings:
+      title: Allmänna säkerhetsinställningar
+      intro: De allmänna säkerhetsinställningarna gäller för alla användare som inte matchas av en ursprungsbaserad säkerhetsriktlinje.
+      action: Redigera allmänna säkerhetsinställningar
+    originBasedSecuritySettings:
+      title: Riktlinjer för ursprunget för säkerheten
+      add:
+        title: Lägg till riktlinje
+    guideline:
+      list:
+        name: Namn
+        priority: Prioritet
+        actions: Åtgärder
+      add:
+        title: Lägg till riktlinje
+      edit:
+        title: Redigera riktlinje %guidelineName%
+      form:
+        guideline:
+          title: Riktlinje
+          name: Namn
+          description: Beskrivning
+          priority: Prioritet
+          priorityHelp: Definierar i vilken ordning riktlinjerna kommer att testas. Den högsta riktlinjen kommer att testas först.
+        categories:
+          ipBased:
+            label: IP-baserad
+            intro: IP-baserade kriterier använder användarens IP-adress för att fastställa den säkerhet som krävs. Dessa kriterier hjälper användaren som har tillgång till ett formulär (till exempel att matcha din egen IP-adress för mindre restriktiva säkerhetsinställningar).
+          formBased:
+            label: Formulärbaserad
+            intro: De formulärbaserade kriterierna använder information från formuläret där mosparo är integrerat för att avgöra vilken säkerhetspolicy som behövs. De skiljer mellan formulär i samma projekt, till exempel genom att använda andra säkerhetsinställningar för ett inloggningsformulär än för ett kontaktformulär.
+        criteria:
+          title: Kriterier
+          intro: Ange kriterierna för denna riktlinje. Med kriterierna kan du definiera för vilket ursprung dessa säkerhetsinställningar ska användas.
+          intro2: Du kan ange kriterier i båda kategorierna eller bara IP- eller formulärbaserade kriterier. Riktlinjen tillämpas så snart ett kriterium i varje angiven kategori är uppfyllt. Du måste ange minst ett kriterium för att spara riktlinjen.
+          subnets: Undernät
+          subnetsHelp: 'Lägg till undernäten som denna riktlinje ska beaktas för. Du kan definiera undernäten IPv4 eller IPv6. Du kan se IP-adressen i inlämningsuppgifterna. Exempel: 192. 168. 1. 0/ 24'
+          countryCodes: Landskoder
+          countryCodesHelp: 'Lägg till landskoder (ISO alfa- 2) för vilka denna riktlinje bör beaktas. Du kan se landskoden i inlämningsuppgifterna. Exempel: CH'
+          asNumbers: AS-nummer
+          asNumbersHelp: 'Lägg till AS-nummer som denna riktlinje ska användas för. Du kan se AS-numret i inlämningsuppgifterna. Exempel: 123456'
+          formPageUrls: Webbadresser för formulärsidan
+          formPageUrlsHelp: 'Lägg till webbadresser för de formulär som denna riktlinje ska användas för. Du kan definiera en absolut webbadress eller använda asterisken (*) som ett jokertecken. Exempel: https://example.com/contact/'
+          formActionUrls: Formera webbadresser för åtgärd
+          formActionUrlsHelp: 'Lägg till formuläradresser för åtgärder som denna riktlinje ska beaktas för. Du kan definiera en absolut webbadress eller använda asterisken (*) som ett jokertecken. Exempel: https://example.com/contact/'
+          formIds: Formulär- ID
+          formIdsHelp: 'Lägg till formulär-ID som denna riktlinje ska användas för. Ange ID utan hash-skylten (#). Exempel: kontakt-formulär'
+        settings:
+          title: Överskrid inställningar
+          intro: Markera kryssrutan för de inställningar du vill åsidosätta i projektets eller de allmänna säkerhetsinställningarna. Om du inte åsidosätter en inställning använder mosparo värdet därifrån. Om du anger samma värde tas det anpassade värdet bort från säkerhetspolicyn.
+        infoGeoIp2Disabled: GeoIP2 är inte tillgänglig. Konfigurera GeoIP2-databasen för att använda landskoder och AS- nummerkriterier.
+      delete:
+        title: Ta bort säkerhetsriktlinjer %guidelineName%
+        confirm: Vill du verkligen ta bort säkerhetsriktlinjen %guidelineName%?
+        message:
+          successfullyRemoved: Säkerhetsriktlinjen %guidelineName% togs bort från projektet.
+    spamDetection:
+      title: Spjälkning
+      intro: Definiera om skräppostskyddet ska vara aktiverat för denna säkerhetsriktlinje och vilka skräppostpoäng som ska användas för att identifiera skräppost.
+      intro2: Om du inte överskrider inställningarna för skräppostdetektering kommer inställningarna från projektet att användas.
+    minimumTime:
+      title: Minimitid
+      intro: Funktionen för minimitid mäter tiden från att mosparo-kryssrutan skapas (när sidan laddas) tills det inskickade formuläret valideras. Om tiden understiger värdet nedan är valideringen ogiltig. För korta formulär bör du inaktivera kontrollen eller ange ett mycket lågt värde.
+      introShort: Funktionen för minimitid mäter tiden från att mosparo-kryssrutan skapas (när sidan laddas) tills det inskickade formuläret valideras. Funktionen rekommenderas främst för längre formulär.
+    honeypot:
+      title: Honungsfälla
+      intro: Ett fält för en honungsfälla är ett dolt fält i formuläret. Människor kan inte se det, men skräppostrobotar fyller sannolikt i det. Om det händer vet vi att det inte var en människa och kan blockera formuläret.
+      infoField: Ange ett namn på honungsfällan. Namnet ska vara ett normalt fältnamn som du inte har använt i din form ännu. mosparo lägger till det dolda fältet automatiskt; du behöver inte ändra din form.
+    requestDelaying:
+      title: Fördröjning av förfrågningar
+      intro: För att göra det svårare för robotar kan mosparo fördröja skapandet av inskickningstoken. Utan en sådan token går det inte att skicka formuläret. Användaren ser hur länge det återstår innan formuläret kan skickas.
+      infoIpAddress: Antalet förfrågningar från IP-adressen avgör när skapandet av token behöver fördröjas.
+    ipLockout:
+      title: IP-blockering
+      intro: För att göra det ännu svårare för robotar kan mosparo tillfälligt blockera IP-adresser automatiskt. Om en IP-adress skickar in många formulär kan mosparo räkna dem och blockera adressen när ett visst antal har nåtts.
+    proofOfWork:
+      title: Arbetsintygsmekanism
+      intro: Beviset på arbetsmekanismen låter webbläsaren automatiskt beräkna många hash för att hitta rätt resultat. Webbläsaren behöver tid för att lösa denna beräkning, som en spambot inte gillar att spendera.
+      subtitle: Dynamisk komplexitet
+      introDynamicComplexity: Med dynamisk komplexitet skapas pusslet med ett större talintervall, vilket kräver fler beräkningar och mer tid i webbläsaren. Om komplexiteten baseras på IP-adressen får bara klienter med många inskickade formulär under ett visst tidsintervall mer komplicerade pussel.
+    equalSubmissions:
+      title: Blockera lika inskickade formulär
+      intro: En ytterligare säkerhetsåtgärd är att blockera identiska formulär. Om en användare försöker skicka samma formulär för ofta under ett angivet tidsintervall blockerar mosparo nya försök tills intervallet löper ut. Kontrollen kan även begränsas till IP-adressen.
+    ipAllowList:
+      title: Tillåtelselista för IP-adresser
+      intro: Ange IP-adresser och undernät som ska uteslutas från de säkerhetsåtgärder som konfigurerats ovan.
+    form:
+      minimumTimeActive: Aktivera minimitid
+      minimumTimeSeconds: Minimitid
+      honeypotFieldActive: Aktivera fältet för honungsfällan
+      honeypotFieldName: Fältnamn
+      honeypotFieldNameHelp: Ange ett vanligt fältnamn som ännu inte finns i formuläret, till exempel "url" eller "address-line-2". Använd endast bokstäver, siffror och bindestreck (-). Om fältet lämnas tomt läggs ingen honungsfälla till i formuläret.
+      delayActive: Aktivera fördröjning av förfrågningar
+      delayNumberOfAllowedRequests: Antal tillåtna förfrågningar
+      delayNumberOfAllowedRequestsHelp: Antalet tillåtna förfrågningar innan förseningen träder i kraft.
+      delayDetectionTimeFrame: Tidsintervall för upptäckt
+      delayTime: Tid för basfördröjning
+      delayMultiplicator: Multiplikator
+      delayMultiplicatorHelp: Den grundläggande fördröjningstiden kommer att ökas med varje ytterligare begäran.
+      lockoutActive: Aktivera automatisk låsning
+      lockoutNumberOfAllowedRequests: Antal tillåtna förfrågningar
+      lockoutNumberOfAllowedRequestsHelp: Antalet tillåtna förfrågningar innan blockeringen kommer på plats.
+      lockoutDetectionTimeFrame: Tidsintervall för upptäckt
+      lockoutTime: Tid för baslåsning
+      lockoutMultiplicator: Multiplikator
+      lockoutMultiplicatorHelp: Basen blockering tid kommer att ökas med varje ytterligare begäran.
+      proofOfWorkActive: Aktivera bevis på arbete
+      proofOfWorkComplexity: Komplexitet
+      proofOfWorkDynamicComplexityActive: Aktivera dynamisk komplexitet
+      proofOfWorkDynamicComplexityMaxComplexity: Maximal komplexitet
+      proofOfWorkDynamicComplexityNumberOfSubmissions: Antal inskickade formulär för att uppnå största möjliga komplexitet
+      proofOfWorkDynamicComplexityNumberOfSubmissionsHelp: Definierar antalet inskick som behövs inom den inställda tidsramen för att nå det maximala komplexitetsnumret.
+      proofOfWorkDynamicComplexityTimeFrame: Tidsintervall för upptäckt
+      proofOfWorkDynamicComplexityBasedOnIpAddress: Baserat på IP-adress
+      proofOfWorkDynamicComplexityBasedOnIpAddressHelp: Upptäckten sker på användarens IP-adress. Om inaktiverad räknas alla inskick av alla användare inom tidsramen.
+      equalSubmissionsActive: Aktivera blocklika inskickade formulär
+      equalSubmissionsNumberOfEqualSubmissions: Antal tillåtna lika inskickade formulär
+      equalSubmissionsNumberOfEqualSubmissionsHelp: Antalet tillåtna lika inskickade formulär innan blocket kommer på plats.
+      equalSubmissionsTimeFrame: Tidsintervall för upptäckt
+      equalSubmissionsBasedOnIpAddress: Baserat på IP-adress
+      equalSubmissionsBasedOnIpAddressHelp: Upptäckten och blockeringen sker på användarens IP-adress. Om inaktiverad räknas alla lika inskick av alla användare.
+      ipAllowList: Alltid tillåtna IP-adresser och undernät
+      ipAllowListHelp: 'Ange en IP-adress eller undernät per rad. Exempel: 192.168.1.13 eller 192.168.1/24'
+      overrideSpamDetection: Överskrid skräppostdetektering
+      overrideMinimumTime: Överskrid minimitid
+      overrideHoneypotField: Överskrid fält för honungsfällan
+      overrideDelay: Försening av begäran om överskridning
+      overrideLockout: Överskrid automatisk blockering
+      overrideProofOfWork: Överskrid bevis för arbete
+      overrideEqualSubmissions: Överskrid blocket lika inskickade formulär
+    message:
+      successfullySaved: Säkerhetsinställningarna sparades.
+      guidelineSuccessfullySaved: Säkerhetsriktlinjerna räddades.
+    crypto:
+      numberRange: Antal intervall
+      maximumTimeToSolve: Max tid att lösa
+      speed: Varvtal
+      rangeSizeHelp: Ju större nummerintervall, desto fler beräkningar måste en webbläsare utföra. Det rekommenderas att inte använda ett för stort nummerintervall eftersom det tar tid för användaren att skicka in formuläret.
+      cryptoSpeedHelp: Dessa värden testas och beräknas på din enhet. Andra enheter kan vara snabbare eller långsammare. Siffrorna bör ge dig en indikation, men de visar inte exakt hur länge varje användare har.
+  design:
+    title: Utformning
+    subtitles:
+      dimensionSettings: Mått och teckenstorlek
+      colorSettings: Färger
+      simpleDesign: Enkel design
+      invisibleSimpleDesign: Osynlig enkel design
+      colorAndDimensionSettings: Färger och dimensioner
+      preview: Förhandsgranskning
+      dimensions:
+        mosparoBox: mosparo-box
+        checkbox: Kryssruta
+        text: Text
+      colors:
+        normal: Normalvärde
+        focus: På fokus och sväva
+        loading: Vid inläsning
+        success: Lyckades
+        failure: Misslyckande
+        invisible: Osynlig
+    intro:
+      colors:
+        invisible: Om du använder mosparo i en flerstegsform, används det osynliga läget för att lagra data i mosparo när du växlar mellan stegen.
+    dropdown:
+      title: Utformningsläge
+      groupTitleVisible: Synligt spamskydd
+      groupTitleInvisible: Osynligt spamskydd
+      simple: Enkelt
+      advanced: Avancerat
+    preview:
+      background: Förhandsgranskningsbakgrund
+    cr:
+      title: Kontrastförhållande
+      value: Värde
+      text: Text
+      textError: Textfel
+      description: Värdet ovan anger kontrastförhållandet mellan bakgrundsfärgen och textfärgen. De två kolumnerna bredvid visar om kontrasten är tillräcklig.
+    form:
+      boxSize: Lådans storlek
+      boxRadius: Rutaradie
+      boxBorderWidth: Gränsbredd
+      checkboxRadius: Kryssrutasradie
+      checkboxBorderWidth: Ruta kantbredd
+      fontSize: Teckensnittsstorlek
+      lineHeight: Linjehöjd
+      showMosparoLogo: Visa mosparo-logotypen under kryssrutan
+      showPingAnimation: Visa ping- animering för att markera kryssrutan
+      invisibleLogo: Logotyp
+      invisiblePageOverlay: Sidöverlägg
+      fullPageOverlay: Använd hela sidlay- överlay
+      color:
+        background: Bakgrund
+        border: Gräns
+        checkbox: Kryssruta
+        checkboxShadow: Kryssrutans skugga
+        checkboxAnimatedCircle: Animerad del
+        text: Text
+        textError: Textfel
+        shadow: Skugga
+        shadowInset: Skugginfällning
+        websiteBackground: Bakgrundsfärg på webbplatsen
+        websiteForeground: Förgrundsfärg på webbplatsen
+        websiteAccent: Accent färg på webbplatsen
+        loaderBackground: Bakgrundsfärg på lastarens överlägg
+        loaderText: Textfärg för laddaren
+        loaderCircle: Färg på lastningscirkeln
+      help:
+        websiteBackground: Välj bakgrundsfärg på din webbplats. Färgen används för att beräkna kontrastförhållandet.
+        websiteForeground: Välj förgrundsfärgen på din webbplats. Färgen används för att visa de viktigaste elementen i mosparo-rutan.
+        websiteAccent: Välj accentfärg på din webbplats. Färgen används för olika delar av mosparo boxen.
+        boxSize: Välj storleken på rutan.
+        loaderBackground: Definiera bakgrundsfärgen på lastaren överlagra. Det bör vara något transparent att se din webbplats i bakgrunden.
+        loaderText: Definiera textens färg i överlägget.
+        loaderCircle: Definiera färgen på den animerade lastarcirkeln.
+        textError: Det här är textfärgen som felet kommer att synas med om det är ett fel.
+        showMosparoLogo: Visar logotypen under meddelandet som laddar.
+        fullPageOverlay: Definierar om överlagringen kommer att blockera hela sidan eller endast formuläret för vilket mosparo validerar data.
+    choices:
+      boxSize:
+        small: Små
+        medium: Medel
+        large: Stora
+    message:
+      successfullySaved: Designinställningarna sparades.
+      boxRadiusTooLarge: Logotypen kan endast visas om rutans radie är under ett visst värde.
+    simpleDesign:
+      introColors: Välj webbplatsens färger. Bakgrundsfärgen behövs för att beräkna kontrastförhållandet, förgrundsfärgen är textfärgen och accentfärgen används för särskilda element i mosparo-rutan.
+      introPreview: På höger sida, ser du en förhandsvisning av mosparo rutan på din webbplats.
+  translation:
+    title: Översättningar
+    backToList: Tillbaka till översättningar
+    list:
+      locale: Språk- och regioninställning
+      translationKey: Grundtext
+      text: Översatt text
+      actions: Åtgärder
+    add:
+      title: Lägg till översättning
+    edit:
+      title: Redigera översättning
+    form:
+      locale: Språk- och regioninställning
+      localeHelp: Ange orten antingen som en tvåställig språkkod (ISO 639-1; t.ex. sv) eller i kombination med en landskod (t.ex. sv_US).
+      localePlaceholder: en or en_US
+      translationKey: Grundtext
+      text: Översatt text
+      usePlaceholders: Denna grundtext innehåller platsmarkörer ( %datetime% eller %seconds% ). Placera platsmarkörerna på rätt plats i din översatta text. mosparo ersätter platsmarkörerna med de dynamiska värdena.
+      translationKeyGroup:
+        mainLabel: Huvudetikett
+        accessibility: Tillgänglighet
+        error: Fel
+        honeyPot: honungsfälla
+      message:
+        successfullySaved: Översättningen sparades.
+    delete:
+      title: Ta bort översättning
+      confirm: Vill du verkligen ta bort översättningen?
+      message:
+        successfullyRemoved: Översättningen togs bort.
+tools:
+  title: Verktyg
+  ruleTester:
+    title: Regeltestare
+    description: Testa hur dina regler kommer att upptäcka skräppost.
+    intro: Ange värdet du vill testa. Välj vilken datatyp du vill använda för testet och om du vill använda regler och regelpaket. Datatypen är viktig eftersom vissa regeltyper endast gäller för specifika datatyper.
+    form:
+      title: Provningsinställningar
+      value: Provningsvärde
+      valueHelp: Ange värdet du vill testa dina regler med.
+      type: Typ av uppgifter
+      typeHelp: Välj datatyp. Vissa regeltyper gäller endast för specifika datatyper.
+      useRules: Användningsregler
+      useRulesHelp: Aktivera det här fältet för att testa dina regler.
+      useRulePackages: Använd regelpaket
+      useRulePackagesHelp: Aktivera detta fält för att testa dina regelpaket.
+    types:
+      textField: Textfält (Single-line)
+      textarea: Textfält (flerradig)
+      emailField: E-postfält
+      urlField: Webbadressfält
+      userAgent: Användaragent
+      ipAddress: IP-adress
+    result:
+      title: Provningsresultat
+      testData:
+        title: Provningsdata
+        testValue: Provningsvärde
+        fieldType: Fälttyp
+        enabledRules: Aktiverade regler
+      detectionResult:
+        title: Detektionsresultat
+        isSpam: Är skräppost
+        spamRating: skräppostpoäng
+        spamDetectionRating: skräppostpoäng
+      matchedRules:
+        title: Matchade regler
+      table:
+        type: Regeltyp
+        value: Värde
+        rating: poäng
+        noMatchingRules: Ingen regel matchade testvärdet.
+  importExport:
+    infoRulesWithManyItems: Fältregler med hundratals poster kan kräva mycket minne vid import eller export. Det kan orsaka fel om du gör det i webbläsaren. Höj i så fall minnesgränsen för PHP-processen eller använd CLI-kommandot för att importera eller exportera fältreglerna.
+  export:
+    title: Exportera
+    intro: Om du vill flytta ditt projekt till en annan mosparo-installation eller om du vill synkronisera inställningarna med ett annat projekt kan du exportera projektet med denna funktionalitet. Välj vilka data du vill exportera och klicka på knappen.
+    includedData: Uppgifter medräknade
+    infoSensitiveData: Känsliga data inkluderas aldrig i exporten. Inskickade formulär, inskickningstoken, projektets unika identifierare och API-nycklar ingår inte.
+    infoManualRulePackages: Regelpaketets innehåll kommer inte att inkluderas i exporten. Det betyder att alla manuellt importerade regelpaket måste återimporteras efter import av exportfilen.
+    errorMessage:
+      selectAtLeastOneElement: Välj minst ett element som du vill exportera.
+  import:
+    title: Import från andra länder
+    intro: Om du vill kopiera data från ett annat projekt till det här, välj filen du vill importera och vilka data du vill importera. Om du importerar reglerna, välj hur mosparo ska hantera befintliga regler.
+    intro2: När du har valt alla data, klicka på knappen nedan. mosparo kommer att analysera filen och ger dig en sammanfattning av vad som kommer att ändras innan något importeras.
+    importData: Uppgifter att importera
+    infoOverrideData: Inställningarna och regelpaketen skrivs alltid över i projektet. För fältregler måste du välja hur mosparo ska hantera befintliga regler. Regelpaket som skapats före version 1.4.0 av mosparo kan ha ett annat ID och därför inte matcha importfilen.
+    backToImport: Tillbaka till import
+    form:
+      importFile: Fil att importera
+      handlingExistingFieldRules: Hantering av befintliga fältregler
+      choice:
+        override: Överskridning
+        overrideHelp: Alla befintliga fältregler kommer att överskridas med fältregeln från importfilen. Alla ytterligare fältregler kommer att raderas.
+        append: Lägg till
+        appendHelp: mosparo kommer att lägga till fältregeln objekt från filen till befintliga fältregler men kommer inte att ta bort några regel objekt.
+        add: Lägg till
+        addHelp: mosparo kommer att lägga till befintliga fältregler som nya regler. De nya fältreglerna kommer att få en ny identifierare.
+    message:
+      changesSuccessfullyExecuted: Förändringarna utfördes.
+    errorMessage:
+      selectAtLeastOneElement: Välj minst ett element som du vill importera.
+      fileUploadError: Filen laddades inte upp korrekt. Kontrollera loggfilen.
+      selectHandlingMode: Välj en av hanteringslägen för de befintliga reglerna.
+    simulate:
+      title: Tillgängliga ändringar
+      intro: mosparo simulerade importen och upptäckte följande ändringar. Gå igenom dem och kör ändringarna om allt är okej.
+      notRedoable: Du kan inte göra om ändringarna så fort du har utfört dem. Du kan exportera projektet innan ändringarna utförs för att ha en inställningsbackup.
+      noChangesFound: Projektet är redan samma som uppgifterna i importfilen, och inga ändringar finns tillgängliga.
+      changes:
+        notInExportMessage: Några av de markerade uppgifterna är inte tillgängliga i importfilen. Exportera projektet igen och välj alla nödvändiga data.
+      table:
+        name: Namn
+        oldValue: Gamla värdet
+        newValue: Nytt värde
+        type: Typ
+        status: Status
+        source: Källa
+        add: Lägg till
+        modify: Ändra
+        items: Poster
+        itemsAdd: Lägg till
+        itemsModify: Ändra
+        itemsRemove: Ta bort
+        spamRatingFactor: Faktor för skräppostpoäng
+        priority: Prioritet
+        criteria: Kriterier
+        securitySettings: Säkerhetsinställningar
+        guidelineNew: Ny riktlinje
+        guidelineModify: Ändring krävs
+        guidelineEqual: Ingen ändring krävs
+        locale: Språk- och regioninställning
+        translationKey: Grundtext
+        text: Översatt text
+        submissionRule: regel för inskickade formulär
+        rating: poäng
+        modifyConfigValues: Ändra värden
+      errorMessage:
+        jobDataFileNotFound: Jobbdatafil för token finns inte.
+        jobDataInvalid: Jobbdata för token är ogiltiga.
+        importFileNotFound: Importfilen finns inte.
+        importFileInvalid: Importfilen är inte giltig.
+        projectNotAvailable: Kan inte hitta projekt med ID.
+        wrongSpecificationsVersion: Importfilen skapades med en annan version av specifikationer än den här mosparo använder.
+        noChangesAvailable: Det finns inga ändringar tillgängliga.
+        storedRuleNotFound: Den lagrade regeln hittades inte.
+        storedRuleItemNotFound: Det lagrade regelobjektet hittades inte.
+        storedRulePackageNotFound: Det lagrade regelpaketet hittades inte.
+  eiParts:
+    generalSettings: Allmänna inställningar
+    generalSettingsHelp: Inkluderar de allmänna inställningarna för ett projekt som namn, beskrivning, värdar samt skräppostpoäng.
+    designSettings: Designinställningar
+    designSettingsHelp: Inkluderar alla inställningar som rör utformningen av ett projekt.
+    securitySettings: Säkerhetsinställningar
+    securitySettingsHelp: Inkluderar alla inställningar relaterade till ett projekts säkerhet.
+    translations: Översättningar
+    translationsHelp: Inkluderar alla översättningar som lagts till ett projekt.
+    submissionRules: Regler för inskickade formulär
+    submissionRulesHelp: Inkluderar alla inställda regler för inskickade formulär för ett projekt.
+    fieldRules: Fältregler
+    fieldRulesHelp: Inkluderar alla fältregler för ett projekt.
+    rulePackages: Regelpaket
+    rulePackagesHelp: Inkluderar alla regelpaket i ett projekt.
+administration:
+  title: Administreringssätt
+  settings:
+    title: Systeminställningar
+    description: Anpassa olika inställningar som gäller för din mosparo-installation.
+    mainSettings:
+      title: Huvudinställningar
+      form:
+        mosparoName: Namn på anläggningen i Mosparo
+    localeSettings:
+      title: Lokalinställningar
+      form:
+        defaultLocale: Förvalt språk
+        defaultDateFormat: Förvalt datumformat
+        defaultTimeFormat: Förvalt tidformat
+        defaultTimezone: Förvald tidszon
+    interfaceSettings:
+      title: Gränssnittsinställningar
+      form:
+        defaultColorMode: Förvalt färgläge
+        defaultNumberOfItemsPerPage: Förvalt antal objekt per sida
+    mailSettings:
+      title: E-postinställningar
+      form:
+        useSmtp: Använd en SMTP-server för att skicka e-post
+        host: Värd
+        port: Port
+        user: Användare
+        password: Lösenord
+        fromAddress: Från e-postadress
+        fromName: Från namn
+      help:
+        password: Om du skriver in något i det här fältet skrivs det befintliga värdet över.
+    message:
+      savedSuccessfully: Inställningarna sparades.
+  security:
+    title: Säkerhetsinställningar
+    description: Anpassa olika säkerhetsrelaterade inställningar som gäller för din mosparo-installation.
+    loginThrottling:
+      title: Inloggning strypning
+      intro: Begränsning av inloggningsförsök skyddar mosparos inloggning mot brute force-angrepp. Genom att räkna förfrågningar och blockera angriparen efter ett antal försök blir angreppet tidskrävande och i praktiken meningslöst.
+      form:
+        uiLimit: Antal förfrågningar om användarnamn och IP-adress
+        uiLimitHelp: Detta är antalet förfrågningar en angripare kan göra för en kombination av ett användarnamn och en IP-adress.
+        ipLimit: Antal förfrågningar om en IP-adress
+        ipLimitHelp: Det här är antalet förfrågningar en IP-adress kan göra på olika användarnamn. Numret ska vara högre än antalet förfrågningar om användarnamn och IP-adress.
+        interval: Tidsintervall
+        intervalHelp: Tidpunkten i minuter då antalet förfrågningar utvärderas.
+      unit:
+        requests: Begäran
+        minutes: Minuter
+    reverseProxy:
+      title: Omvänd proxy
+      providerPresets: Förinställningar för leverantörer
+      intro: Om du använder en omvänd proxy för mosparo måste du konfigurera dessa inställningar så att mosparo kan identifiera klientens adress och protokoll.
+      modifyNotAllowed: Inställningarna är överskrivna i miljöfilen mosparo. Du kan inte ändra några inställningar här.
+      form:
+        trustedProxies: Förteckning över betrodda fullmakter
+        trustedProxiesHelp: Ange alla betrodda proxyservrar som enskilda IP-adresser eller undernät.
+        trustedProxiesIncludeRemoteAddr: Inkludera REMOTE_ADDR i betrodda fullmakter
+        trustedProxiesIncludeRemoteAddrHelp: Det här alternativet lägger till REMOTE_ADDR i listan med betrodda proxys. Det kan vara farligt eftersom det accepterar de vidarebefordrade rubrikerna från alla möjliga klienter.
+        replaceForwardedForHeader: Namn på det egna fjärradresshuvudet
+        replaceForwardedForHeaderHelp: Ange om så krävs rubrikens namn där den omvända proxyn skickar klientens IP-adress.
+        replaceForwardedProtoHeader: Namn på det egna protokollhuvudet
+        replaceForwardedProtoHeaderHelp: Ange om så krävs rubrikens namn där den omvända proxyn skickar in protokollet för begäran.
+    ipAllowList:
+      form:
+        ipAllowList: Tillåtna IP-adresser och undernät
+        ipAllowListHelp: 'Ange en IP-adress eller undernät per rad. Exempel: 192.168.1.13 eller 192.168.1/24'
+    backendAccess:
+      title: Gränssnittsåtkomst
+      intro: Om du vill skydda mosparo från otillåten åtkomst från internet, kan du ange vilka IP-adresser som får komma åt gränssnittet. Lämna fältet tomt så att alla kan komma åt inloggningsformuläret och gränssnittet.
+      hintOwnIp: Observera att du bara kan spara den här inställningen om din IP-adress ( %ipAddress% ) också finns med i listan (som IP-adress eller undernät). Om du har en IPv6-adress, rekommenderas att lägga till ditt undernät.
+    apiAccess:
+      title: API-åtkomst
+      intro: Om du vill skydda mosparo API från otillåten åtkomst från internet, kan du ange vilka IP-adresser som får komma åt det. Lämna fältet tomt för att låta varje klient komma åt API:erna.
+      hintFrontendApi: Observera att detta begränsar endast verifiering och statistik API. Frontend API kommer alltid att vara offentligt tillgängligt.
+    webCronJobAccess:
+      title: Tillgång till jobb för webbkronor
+      intro: Om du vill skydda mosparo webbkronan jobbet från otillåten åtkomst från internet, kan du ange vilka IP-adresser som får komma åt det. Lämna fältet tomt för att låta varje klient att komma åt webbkronan jobb.
+      hintWebCronJobDisabled: Webbkronan är inaktiverad, och du kan inte konfigurera åtkomst till den så länge den är inaktiverad.
+    message:
+      savedSuccessfully: Säkerhetsinställningarna sparades.
+  user:
+    title: Användare
+    description: Hantera alla användare av denna mosparo instans.
+    backToOverview: Tillbaka till användarna
+    roles: Roller
+    list:
+      user: Användare
+      roles: Roller
+      actions: Åtgärder
+    create:
+      title: Skapa användare
+    modify:
+      title: Ändra användare %email%
+    form:
+      email: E-post
+      password: Lösenord
+      isActiveUser: Är aktiv användare
+      isAdministrator: Är administratör
+      canCreateProjects: Kan skapa projekt
+      sendPasswordResetEmail: Skicka ett e-postmeddelande till användaren för att ange lösenordet
+      message:
+        successfullySaved: Användaren sparades.
+        errorCreatingResetToken: 'Det fanns ett tekniskt fel när e-post skapades. Fel: %errorMessage%'
+        errorSendingResetEmail: 'E-post med länken kunde inte skickas korrekt. Fel: %errorMessage%'
+    help:
+      password: Lämna dessa fält tomma om det inte krävs någon ändring av lösenordet.
+      canCreateProjects: Tillåter användaren att skapa nya projekt. En administratör kan alltid skapa projekt.
+    delete:
+      title: Ta bort användare %email%
+      confirm: Vill du verkligen ta bort användaren %email%?
+      infoCantSelfDelete: Du kan inte radera dig själv.
+      message:
+        successfullyDeleted: Användaren %email% togs bort.
+        errorUserIsOwner: Användaren är ägare till minst ett projekt. Du kan inte radera ägare av projekt.
+        errorDeleteNotAllowed: Du kan inte ta bort din användare.
+  cronJobs:
+    title: Cronjobb
+    description: Anpassa cron-jobben för mosparo.
+    setup:
+      title: Installation
+      intro: Konfigurera följande cron jobb för att automatisera utförandet av dessa uppgifter.
+      titles:
+        address: Adress
+        commands: Kommandon
+        example: Exempel
+      web:
+        title: Kör cron jobb via webbförfrågan
+        intro: Ställ in ett cron- jobb med följande adress för att köra det. Du kan använda ett lokalt cron- jobb eller en fjärrtjänst.
+        infoWgetPath: Vänligen justera sökvägen till %wgetBinary% i enlighet med ditt operativsystem om du använder ett lokalt cron jobb.
+      cli:
+        title: Kör cron jobb via CLI
+        intro: Ställ in följande kommandon som en cronjob för att utföra funktionaliteten.
+        infoAdjustPaths: Kom ihåg att justera sökvägarna till PHP-binären och kommandot mosparo CLI. Din hosting leverantörs dokumentation ger vanligtvis mer information om denna del.
+    settings:
+      title: Inställningar
+      intro: Aktivera alternativet nedan för att använda cron jobb via webbförfrågan.
+      enableWebCronJobs: Aktivera cron jobb via webbförfrågan
+      webCronJobSecretKey: Hemlig nyckel för jobb på webben cron
+      webCronJobSecretKeyHelp: Den här nyckeln skyddar ditt jobb på webben mot utländsk åtkomst. Du kan använda den automatiskt genererade nyckeln eller ange din egen nyckel.
+      webCronJobInterval: Minsta väntetid mellan utförande av cronjobb
+      webCronJobIntervalHelp: Definierar minimitiden mellan cronjob- exekveringar. Det är huvudsakligen en säkerhetsåtgärd för att förhindra överbelastning av servern.
+      geoIp2RefreshInterval: GeoIP2 uppdateringsintervall
+      geoIp2RefreshIntervalHelp: Definierar antalet dagar efter vilka ett försök görs att uppdatera GeoIP2-databasen. För att undvika överbelastning av GeoIP2-servern, bör databasen endast uppdateras sällan, till exempel en gång i veckan.
+      hintAccess: Du kan begränsa åtkomsten till cron-jobbet baserat på IP-adressen i %linkStart% säkerhetsinställningar %linkEnd%.
+      message:
+        savedSuccessfully: Inställningarna sparades.
+  geoip2:
+    title: GeoIP2
+    description: Anpassa GeoIP2-integrationen.
+    settings:
+      title: Inställningar
+      getLicenseKey: 'För att få en licensnyckel behöver du ett MaxMind-konto. Besök följande webbplats:'
+      useGeoip2Field: Använd automatisk IP-adresslokalisering
+      accountIdField: Konto-ID
+      accountIdHelp: Du hittar ditt konto-ID under "Kontoinformation" på ditt MaxMind-konto.
+      licenseKeyField: Licensnyckel
+      licenseKeyHelp: För att få en licensnyckel loggar du in på ditt MaxMind-konto och begär en ny under "Hantera Licensnycklar".
+      message:
+        savedSuccessfully: Inställningarna sparades.
+        infoActivationTime: Om du just har begärt din licensnyckel, kommer det att ta lite tid för licensnyckeln att bli aktiv.
+    version:
+      titleAvailable: GeoIP2 tillgänglig
+      messageAvailable: 'GeoIP2-databasen har laddats ner och är aktiv. Följande versioner är aktiva:'
+      typeAsn: 'AS-nummer:'
+      typeCountry: 'Land:'
+      titleNotAvailable: GeoIP2 finns inte
+      messageDatabaseNotAvailable: GeoIP2-databasen har inte laddats ner ännu eller ett fel uppstod under nedladdningen.
+    downloadAndUpdate:
+      title: Ladda ner & automatisk uppdatering
+      intro: När du har sparat licensnyckeln måste mosparo ladda ner databasen. Du kan göra det här direkt eller du kan använda en SSH-anslutning för att köra kommandot.
+      web:
+        title: Webbadress
+        intro: 'Använd följande knapp för att låta mosparo ladda ner databasen:'
+        action: Ladda ner databasen
+        message:
+          successfullyDownloaded: Databasen laddades ner.
+          errorDownload: Ett fel uppstod när mosparo försökte ladda ner databasen. %error%
+          specifyLicenseKey: Ange en licensnyckel innan du försöker ladda ner databasen.
+      cli:
+        title: CLI
+        intro: 'Använd följande kommando för att ladda ner databasen via CLI:'
+      update:
+        title: Automatisk uppdatering
+        intro: 'För att automatiskt uppdatera databasen, är det att rekommendera att ställa in en cronjob som automatiskt hämtar databasen. För att använda den automatiska uppdateringen, vänligen ställa in en cronjob som följande:'
+        infoAbsolutePath: Du kanske måste justera sökvägen för %pathToBinConsole%- filen. Det kan vara möjligt att du måste fylla i den absoluta sökvägen.
+        infoRateLimit: Kom ihåg att antalet nedladdningar en licensnyckel kan göra är begränsat. Använd inte nedladdningsfunktionen ofta.
+  throughputStatistics:
+    title: Genomföringsstatistik
+    description: Visar inlämnande och begär statistik som behandlas av mosparo för alla projekt.
+    backToOverview: Tillbaka till översikt
+    chartTitles:
+      submissions: inskickade formulär från alla projekt
+      requests: Begäran från alla projekt
+    requests:
+      delays:
+        title: Aktiva förseningar
+        numberOfActiveDelays: Antal aktiva förseningar
+        longestActiveDelay: Största aktiva fördröjning
+        noActiveDelays: Det finns för närvarande inga aktiva förseningar.
+      lockouts:
+        title: Aktiva blockeringar
+        numberOfActiveLockouts: Antal aktiva blockeringar
+        longestActiveLockout: Längsta aktiva blockering
+        noActiveLockouts: Det finns inga aktiva blockeringar för tillfället.
+    reset:
+      delay:
+        title: Återställa förseningar
+        confirm: Om du gör det kan alla som blev försenade begära blanketterna igen utan några hinder.
+        successfullyResetted: Förseningarna återställdes.
+      lockout:
+        title: Återställ blockeringar
+        confirm: Om du gör det kan alla som blockerats begära blanketterna igen utan några hinder.
+        successfullyResetted: Låsen återställdes.
+  update:
+    title: Uppdatera
+    description: Kontrollera nya versioner och uppdatera din mosparo-installation.
+    updateChannel: Uppdatera kanal
+    installedVersion: Installerad version
+    availableVersion: Tillgänglig version
+    button:
+      updateAvailable: Uppdatering tillgänglig
+    check:
+      title: Status
+      intro: Om du vill kontrollera uppdateringar, klicka på knappen nedan.
+      message:
+        errorCheckingForUpdates: 'Ett fel uppstod vid kontroll av uppdateringar. Fel: %errorMessage%'
+    version:
+      titleAvailable: Uppdatering tillgänglig
+      messageAvailable: En ny uppdatering för mosparo finns tillgänglig. Klicka på knappen för installation nedan om du vill installera uppdateringen.
+      warningUpdate: Säkerhetskopiera mosparo-filerna och databasen innan uppdatering. Den här automatiska uppdateringsprocessen säkerhetskopierar inte filerna eller databasen. Om något inte fungerar korrekt kan den förstöra installationen av mosparo.
+      warningUpdatesDisabled: Uppdateringar är inaktiverade för denna mosparo-installation. Kontrollera dokumentationen för att se andra alternativ för att uppdatera din mosparo-installation.
+      releaseNotes: Utgivningsfakta
+      titleNotAvailable: Ingen uppdatering tillgänglig
+      messageNotAvailable: Ingen ny uppdatering för mosparo är tillgänglig. Kontrollera igen senare.
+      lastChecked: 'Senaste kontrollen:'
+    upgrade:
+      titleAvailable: Uppgradering tillgänglig
+      updateFirst: Uppdatera till den senaste mindre versionen innan du uppgraderar till nästa större version.
+      introAvailable: En ny större version finns tillgänglig. Du kan använda uppdateringsverktyget för att uppgradera till den senaste större versionen.
+      installedVersion: Installerad större version
+      availableVersion: Tillgänglig större version
+    checkRequirements:
+      title: Kontrollkrav
+      introduction: Kontrollera att alla krav är uppfyllda innan du uppgraderar. Kraven kan ändras i en ny huvudversion och måste då uppfyllas före uppgraderingen.
+      meetPrerequisites: Alla krav är uppfyllda. Du kan fortsätta med uppgraderingen.
+      missingPrerequisites: Vissa krav saknas. Kontrollera sammanfattningen nedan.
+      action:
+        upgrade: Uppgradera till %newMajorVersion%
+        recheck: Kontrollera igen
+    execute:
+      title: Uppdatera mosparo
+      description: Vänta och lämna inte denna sida. Uppdatera påbörjades…
+      log: Process
+      message:
+        successfullyUpdated: mosparo uppdaterades. Fortsätt till översikten.
+        updateError: Ett fel uppstod vid uppdatering av mosparo. Kontrollera felmeddelandet nedan.
+    settings:
+      title: Uppdatera inställningar
+      form:
+        channelStable: Stabil
+        channelBeta: Beta
+        channelDevelop: Utveckla
+      message:
+        infoDevelopChannel: Utvecklings- och betakanalerna innehåller oprövade och instabila versioner som inte är färdiga för produktion. Använd dem inte i en produktionsmiljö.
+        savedSuccessfully: Uppdateringskanalen sparades.
+    buttons:
+      continue: Fortsätt
+    finalize:
+      process:
+        v14:
+          title: Processuppgifter
+          intro: mosparo måste optimera lagrad data för att fånga skräppost på ett tillförlitligt sätt. Vänta medan uppgifterna utförs.
+          processingPleaseWait: Behandlingsuppgifter…
+          processingStats: Bearbetade %processedTasks% av %totalTasks%
+          doNotLeave: Lämna inte denna sida eller avbryta processen. Om processen inte ändras under en längre tid, uppdatera denna sida.
+          error: Ett fel uppstod när reglerna behandlades. Uppdatera sidan och försök igen, eller kontrollera loggfilen.
+        optimizeRuleItems:
+          title: Processregler
+          intro: mosparo måste optimera lagrad data för att fånga skräppost på ett tillförlitligt sätt. Vänta medan regelobjekten behandlas.
+          processingPleaseWait: Behandling av regelposter…
+          processingStats: Bearbetade %processedTasks% av %totalTasks%
+          doNotLeave: Lämna inte denna sida eller avbryta processen. Om processen inte ändras under en längre tid, uppdatera denna sida.
+          error: Ett fel uppstod när regelobjekten behandlades. Uppdatera sidan och försök igen, eller kontrollera loggfilen.
+    finalized:
+      title: Uppdatera verkställd
+      description: De nödvändiga ändringarna för denna uppdatering har utförts. Din installation är uppdaterad.
+      hostsAlert:
+        title: 'Version 1.2: Ändring i ursprungsverifikation'
+        intro: Med version 1.2 börjar mosparo verifiera ursprunget för en begäran om gränssnitt. På grund av denna ändring måste värddatorerna i ditt projekt vara inställda på rätt sätt.
+        intro2: Kontrollera dina projekt och formulär nu.
+      geoIp2Info:
+        title: 'Version 1.2.2: MaxMind Konto-ID krävs'
+        intro: Ditt MaxMind konto-ID och licensnyckel krävs för att ladda ner GeoIP2-databasen.
+        intro2: Kontrollera GeoIP2-konfigurationen och ange ditt konto-ID.
+    finalizeFailed:
+      title: Misslyckades slutföra uppdateringen
+      description: Ett fel uppstod när mosparo försökte slutföra uppdateringen. En migrering av databasen misslyckades. Försök igen med knappen nedan eller granska mosparos loggfil och kontakta mosparo-teamet med felmeddelandet.
+  system:
+    title: Systeminformation
+    description: Hitta all information om mosparo.
+    general:
+      title: Allmänt
+      mosparoVersion: version
+      serverInfo: Server
+      phpVersion: PHP-version
+      extensions: Tillägg
+    logo:
+      title: Logotyp
+      intro: Logotypen är designad av Jan Kosa.
+      license: Logotypen är licensierad under en %linkStart% Creative Commons Attribut-NoDerivatives 4.0 International License %linkEnd%.
+    license:
+      title: License mosparo
+    projectMembers:
+      title: Projektmedlemmar
+      intro: Dessa personer gjorde mosparo vad det är - en installerad programvara på ditt webbhotell.
+    usedLibrariesAndResources:
+      title: Använda bibliotek och resurser
+      intro: Vi vill tacka alla utvecklare av öppen källkod för deras otroliga arbete.
+      frontend: Frontend / Visual
+      backend: Bakgrundsprogram / PHP-bibliotek
+      license: Licens
+    website: Webbplats
+    listOfContributors: Många fler har hjälpt oss att förbättra och förlänga mosparo under de senaste åren. Vi är tacksamma för all hjälp, inspiration och feedback. Se hela %linkStart% listan över människor här %linkEnd%.
+  cleanupStatistic:
+    title: Städningsstatistik
+    description: Kontrollera när de inlämnade polletterna och inskickade formulär rensats från databasen.
+    list:
+      dateTime: Datum och tid
+      cleanupExecutor: Kör
+      submitTokens: Skicka in polletter
+      submissions: Inskickat formulär
+      executionTime: Tid för genomförande
+      cleanupStatus: Status
+downloadCheck:
+  cardTitle: Internetanslutning
+  intro: mosparo kräver ingen utgående internetanslutning. Om en anslutning finns kontrollerar mosparo automatiskt om det finns uppdateringar genom att hämta versionsfilen från mosparos webbplats. En aktiv internetanslutning behövs också för att hämta uppdateringar, GeoIP2-databaser och regelpaket.
+  downloadIsPossible: PHP-inställningarna tillåter nedladdningar av regelpaket och uppdateringar. Ingen justering krävs.
+  downloadIsNotPossible: PHP-inställningarna tillåter inte nedladdning av uppdateringar eller regelpaket. Om du vill använda regelpaketen eller uppdatera funktionaliteten, justera din PHP-konfiguration i enlighet med detta.
+  curlIsEnabledButFunctionsAreDisabled: Förlängningen %extensionName% är aktiverad, men de funktioner som krävs ( %functionNames% ) är inaktiverade. Vi rekommenderar att du inaktiverar förlängningen i allmänhet eller aktiverar de nödvändiga funktionerna.
+  moreInformation: Ytterligare upplysningar
+account:
+  title: Konto
+  backToOverview: Tillbaka till översikt
+  settings:
+    title: Användarinställningar
+    description: Ändra de allmänna inställningarna för ditt konto.
+    form:
+      locale: Språk
+      dateFormat: Datumformat
+      timeFormat: Tidsformat
+      timezone: Tidszon
+      colorMode: Färgläge
+      numberOfItemsPerPage: Antal objekt per sida
+    message:
+      successfullySaved: Dina inställningar sparades.
+  changePassword:
+    title: Ändra lösenord
+    description: Ändra lösenordet för ditt konto.
+    form:
+      oldPassword: Gammalt lösenord
+    message:
+      successfullyChanged: Ditt lösenord ändrades.
+  twoFactor:
+    title: Tvåfaktorsautentisering
+    description: Anpassa autentiseringen av två faktorer för ditt konto.
+    action:
+      configure: Anpassa
+      reconfigure: Ändra inställning
+      resetBackupCodes: Återställ säkerhetskopieringskoder
+      disable: Inaktivera
+      continue: Fortsätt
+      verify: Verifiera
+    status:
+      intro: Ditt konto är skyddat med tvåfaktorsautentisering.
+    start:
+      title: Ställ in tvåfaktorsautentisering
+      intro: Skanna denna QR-kod med din autentiseringsapp på din smartphone. Du kan använda Google Authenticator, Microsoft Authenticator eller liknande appar.
+      textManually: Istället för att skanna QR-koden kan du skriva in följande kod manuellt i autentiseringsappen.
+      qrCodeAlt: Denna bild visar QR-koden, som du måste skanna med din autentiseringsapp på din smartphone.
+    verify:
+      title: Verifiera tvåfaktorsautentisering
+      intro: Ange koden som är synlig i autentiseringsappen i fältet nedan och kontrollera inställningen.
+    backupCodes:
+      title: Säkerhetskopieringskoder
+      intro: Spara dessa koder på en säker plats. Om du har förlorat åtkomst till din enhet kan du logga in med dessa backup-koder.
+      infoResetBackupCodes: Du kan använda varje säkerhetskopia kod bara en gång. Du bör återställa säkerhetskopia koder, så snart du var tvungen att använda en.
+    message:
+      successfullyDisabled: tvåfaktorsautentisering inaktiverades för ditt konto.
+    error:
+      verificationFailed: Verifieringen av de två faktorernas behörighetskontroll misslyckades. Upprepa processen.
+security:
+  login:
+    title: Logga in
+    youAreLoggedIn: Du är inloggad som %username%.
+    emailLabel: E-postadress
+    passwordLabel: Lösenord
+  logout:
+    title: Logga ut
+  forgotPassword:
+    title: Glömt lösenord
+  twoFactor:
+    title: Tvåfaktorsautentisering
+    intro: Ange koden från din tvåfaktorsautentiseringsapp.
+  noAccess:
+    title: Ingen tillgång
+  notFound:
+    title: Hittades inte
+password:
+  backToLogin: Tillbaka till inloggning
+  request:
+    title: Återställ ditt lösenord
+    intro: Ange din e-postadress så skickar vi en länk till dig för att återställa ditt lösenord.
+    action: Skicka e-post om återställ lösenord
+    form:
+      email: E-post
+    message:
+      failedToSendEmail: På grund av ett tekniskt fel kunde e-post inte skickas. Försök igen senare.
+  email:
+    subject: Din begäran om återställing av lösenord
+    greeting: Hi!
+    infoClickButton: För att återställa ditt lösenord klickar du på knappen nedan och följer instruktionerna.
+    resetPasswordButton: Återställ lösenord
+    infoLinkExpiration: Denna länk kommer att upphöra att gälla i %time%.
+    goodbye: Tack.
+    help: Om du har problem med knappen ovan, kopiera och klistra in webbadressen nedan i din webbläsare.
+  emailSent:
+    title: Skickat e-post om återställ lösenord
+    infoEmailWithLink: Om det finns ett konto med din e-postadress har ett meddelande just skickats med en länk som du kan använda för att återställa lösenordet. Länken upphör att gälla om %time%.
+    infoSpamFolder: Om du inte får ett mail, kontrollera din skräppostmapp eller %linkStart% försök igen %linkEnd%.
+  reset:
+    title: Återställ ditt lösenord
+    action: Återställ lösenord
+    message:
+      successfullyReset: Ditt lösenord återställdes.
+    error:
+      tokenNotFound: Inget återställ lösenordstecken hittades i webbadressen eller i sessionen.
+      errorOccurred: Det gick inte att validera din begäran om återställning. %error%
+  form:
+    password: Lösenord
+    newPassword: Nytt lösenord
+    repeatPassword: Upprepa lösenord
+action:
+  back: Tillbaka
+  add: Lägg till
+  remove: Ta bort
+  save: Spara
+  saveChanges: Spara ändringar
+  saveAndContinue: Spara och fortsätt
+  skipWizard: Hoppa över guiden
+  view: Visa
+  edit: Redigera
+  delete: Ta bort
+  actions: Åtgärder
+  help: Hjälp
+  learnMore: Läs mer
+  close: Stäng
+  reset: Återställ
+  manage: Hantera
+  use: Användning
+  configure: Anpassa
+  test: Provning
+  checkForUpdate: Kontrollera för uppdatering
+  installUpdate: Installera uppdatering
+  goToTheDashboard: Gå till översikten
+  checkRequirements: Kontrollkrav
+  export: Exportera
+  exportItems: Exportvaror
+  importProject: Importprojekt
+  simulateImport: Simulera import
+  executeChanges: Kör ändringar
+  moreInformation: Ytterligare upplysningar
+  howToImport: Hur man importerar
+  toggleDropdown: Växla kombinationsknapp
+  filter: Filter
+  updateCache: Uppdatera cache
+  goToRulePackage: Gå till regelpaketet
+  goToRulePackages: Gå till regelpaket
+  retry: Försök igen
+general:
+  pleaseWait: Vänta…
+  areYouSure: Är du säker?
+  infoUndo: Du kan inte ångra den här processen.
+  example: Exempel
+  empty: Tom
+  unlimited: Obegränsat
+state:
+  active: Aktiv
+  inactive: Inaktiv
+  ignored: Ignorerad
+  yes: Ja
+  no: Nej
+  enabled: Aktiverad
+  disabled: Inaktiverad
+roles:
+  administrator: Administratör
+  user: Användare
+  inactive: Inaktiv
+form:
+  pleaseChoose: Välj…
+  addItem: Lägg till objekt
+  addMultipleItems: Lägg till flera objekt
+  importTextFile: Importera (textfil)
+  importCsvFile: Importera (CSV- fil)
+  choices:
+    systemDefault: Förvald inställning
+    browserLanguage: Webbläsarens språk
+  clearField: Rensa fält
+interface:
+  colorModes:
+    light: Ljus
+    dark: Mörk
+datatable:
+  datatable:
+    processing: Bearbetar…
+    search: 'Sök:'
+    lengthMenu: Visa _MENU_ poster
+    info: Visar _START_ till _END_ av _TOTAL_ poster
+    infoEmpty: Visar 0 till 0 av 0 poster
+    infoFiltered: (filtrerat från _MAX_totala poster)
+    loadingRecords: Läser in…
+    zeroRecords: Inga matchande poster hittades
+    emptyTable: Inga uppgifter finns i tabellen
+    searchPlaceholder: Sök
+    paginate:
+      first: Första
+      previous: Föregående
+      next: Nästa
+      last: Senaste
+    aria:
+      sortAscending: ': aktivera för att sortera kolumnen stigande'
+      sortDescending: ': aktivera för att sortera kolumn fallande'
+tabulator:
+  data:
+    loading: Läser in…
+    error: Fel
+  groups:
+    item: post
+    items: poster
+  pagination:
+    pageSize: Sidstorlek
+    pageTitle: Visa sida
+    first: '%s% Första %e%'
+    firstTitle: Första sidan
+    last: '%s% Senaste %e%'
+    lastTitle: Sista sidan
+    prev: '%s% Föregående %e%'
+    prevTitle: Föregående sida
+    next: '%s% Nästa %e%'
+    nextTitle: Nästa sida
+    all: Alla
+    counter: '%vd% sida %e% %page% %vd% %e% %vm% / %e% %totalPages%'
+  filter:
+    default: Filterkolumn…
+setup:
+  buttons:
+    continue: Fortsätt
+    install: Installera
+    recheck: Kontrollera igen
+    goToLogin: Gå till inloggning
+  start:
+    title: Installation
+    introduction: Den här inställningen guidar dig genom mosparo-inställningsprocessen.
+  prerequisites:
+    title: Krav
+    introduction: mosparo har vissa krav för att kunna köra korrekt. Innan vi kan ställa in mosparo måste dessa krav uppfyllas.
+    meetPrerequisites: Alla krav är uppfyllda. Du kan fortsätta med installationen.
+    missingPrerequisites: Vissa krav saknas. Kontrollera sammanfattningen nedan.
+    installOptionalExtensions: Vissa valfria tillägg är inte installerade. Vi rekommenderar dig att installera dessa tillägg innan du fortsätter.
+    types:
+      general: Allmänt
+      phpExtension: PHP-utökningar
+      internetConnection: Internetanslutning
+      writeAccess: Skrivåtkomst
+    subtypes:
+      minPhpVersion: Minsta PHP-version
+    results:
+      available: Tillgänglig
+      missing: Saknas
+      okay: Okej.
+      notOkay: Inte okej.
+      writable: Skrivbar
+      notWritable: Inte skrivbart
+      minPhpVersion:
+        required: 'Krävs:'
+        available: 'Tillgänglig:'
+    optional: frivillig
+  database:
+    title: Databas
+    introduction: Välj databassystemet och konfigurera din databasanslutning.
+    useEmptyDatabase: Använd en tom databas eller databas där det inte finns några tabeller med mosparo.
+    mosparoTablesExistInDatabase: Tabeller över mosparo hittades i den angivna databasen. Använd en annan databas eller ta bort tabellerna.
+    connectionDataInvalid: Det var inte möjligt att ansluta till databasen. Kontrollera inställningarna nedan och försök igen.
+    sqliteVersionMismatch: mosparo kräver åtminstone SQLite-biblioteket 3.16.0, men du har version %versionNumber% installerad. Du kan inte använda SQLite för att installera mosparo.
+    mysqlEncryption: För att ställa in en krypterad anslutning till din MySQL- server kan du definiera nödvändig information med hjälp av miljövariabler. Se vår dokumentation för mer information.
+    form:
+      system: System
+      host: Värd
+      port: Port
+      database: Databas
+      user: Användare
+      password: Lösenord
+    system:
+      pleaseChoose: Välj…
+      mysql: MySQL/MariaDB
+      postgres: PostgreSQL
+      sqlite: SQLite
+    port:
+      default: Förval
+  other:
+    title: Övriga upplysningar
+    introduction: Vi har några andra värden vi behöver. Fyll i fälten nedan.
+    form:
+      name: Namn på mosparo
+      subtitleCreateYourUser: Skapa din användare
+      emailAddress: E-postadress
+      password: Lösenord
+  install:
+    title: Anläggningen är färdig
+    description: Installationen har slutförts. Du kan nu logga in med din användare.
+dataTable:
+  name: Namn
+  value: Värde
+  empty: Tom
+multiSelect:
+  selectedItems: Utvalda objekt
+  actions:
+    deleteSelectedItems: Ta bort markerade objekt
+dateRange:
+  14d: 14 dagar
+  1m: 1 månad
+  2m: 2 månader
+  3m: 3 månader
+  6m: 6 månader
+  1y: 1 år
+  2y: 2 år
+  forever: För alltid
+unit:
+  day: Dag
+  days: Dagar
+  minutes: Minuter
+  second: Andra
+  seconds: Andra
+  secondsShort: Avdelning
+  hashesPerSecondShort: Hashvärden/s
+  submission: Inskickat formulär
+  submissions: inskickade formulär
+unitHelp:
+  inSeconds: På några sekunder
+languageSource:
+  browserFallback:
+    label: Använd webbläsarspråk
+    help: Använd webbläsarspråket för mosparo-fronten. Om mosparo inte har några översättningar för detta språk, återgå till engelska.
+  browserHtmlFallback:
+    label: Använd webbläsarspråk, reserv till webbplatsspråk
+    help: Använd webbläsarens språk i mosparo-frontend-rutan. Om mosparo inte har några översättningar för detta språk, använd webbplatsens språk. Om detta språk inte är tillgängligt också, gå tillbaka till engelska.
+  htmlBrowserFallback:
+    label: Använd webbplatsspråk, reserv till webbläsarspråk
+    help: Använd webbplatsens språk för mosparo-frontend-rutan. Om mosparo inte har några översättningar för detta språk, använd webbläsarens språk. Om detta språk är otillgängligt också, falla tillbaka till engelska.
+cleanup:
+  lastDatabaseCleanup: 'Senaste databasstädning:'
+cleanupStatus:
+  unknown:
+    label: Okänd
+  incomplete:
+    label: Ofullständigt
+  complete:
+    label: Fullständig
+cleanupExecutor:
+  unknown:
+    label: Okänd
+  cleanupCommand:
+    label: Kommando för rengöring
+  frontendApi:
+    label: Frontend API
+  webCronJob:
+    label: Webbkrona jobb
+rulePackageType:
+  category:
+    automatically:
+      label: Automatiskt
+      description: Om du vill att mosparo automatiskt ska importera regelpaketet, använd en av följande typer.
+    manually:
+      label: Manuellt
+      description: Använd en av de manuella typerna om du vill importera regelpaketet manuellt eller köra importen med ett cron jobb.
+  automaticallyFromUrl:
+    label: Automatiskt från webbadress
+    description: mosparo laddar automatiskt regelpaketet från webbadressen via internetanslutningen.
+  automaticallyFromFile:
+    label: Automatiskt från fil
+    description: mosparo laddar automatiskt regelpaketet från den angivna sökvägen på din server.
+  manuallyViaCli:
+    label: Manuellt via CLI
+    description: Kör kommandot CLI för att importera regelpaketet manuellt när du ändrar det.
+  manuallyViaApi:
+    label: Manuellt via API
+    description: Importera regelpaketet med dina verktyg eller mosparo RPG över mosparos API.
+unknown:
+  label: Okänd
+example:
+  titleSingular: Exempel
+  titlePlural: Exempel
+argument:
+  titleSingular: Argument
+  titlePlural: Argument
+tooltip:
+  projectId: Projekt- ID
+  rulePackageId: Regelpaket- ID
+  file: Filsökväg
+  input: Använd standardinmatning
+  hash: SHA256 hash
+  host: Värd
+  publicKey: Publik nyckel
+  privateKey: Privat nyckel
+  deleted: Utgår
+  apiDebugModeEnabled: API-felsökningsläge är aktiverat
