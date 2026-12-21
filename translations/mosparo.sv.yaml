@@ -1,5 +1,5 @@
 project:
-  backToList: Tillbaka till projektlistan
+  backToList: Tillbaka till projekt
   infoNoProjectAvailable: Inga projekt tillgängliga
   title: Projekt
   list:
@@ -28,12 +28,12 @@ project:
   create:
     title: Skapa projekt
     message:
-      successfullyCreatedAndConfigured: Det nya projektet skapades och konfigurerades.
+      successfullyCreatedAndConfigured: Det nya projektet skapades och konfigurerades framgångsrikt.
   createWizard:
     design:
       title: Välj design
-      infoAdvancedMode: Efter guiden kan du växla till avancerat eller osynligt läge i designinställningarna. Det avancerade läget ger fler inställningar.
-      introStartWizard: Ditt projekt skapades. För att börja använda den, välj design och fortsätt.
+      infoAdvancedMode: Efter guiden kan du växla till det avancerade eller osynliga läget i designinställningarna. Det avancerade läget låter dig anpassa designen exakt till din webbplats, medan det osynliga läget inte kommer att visa en synlig mosparo-ruta.
+      introStartWizard: Ditt projekt skapades framgångsrikt. För att börja använda den, välj design och fortsätt.
     security:
       title: Aktivera säkerhetsfunktioner
       introSecurity: Välj de säkerhetsfunktioner du vill aktivera.
@@ -93,10 +93,11 @@ project:
     reader: Läsare
     editor: Redigerare
     owner: Ägare
+  infoGroupContainsProjects: Denna grupp innehåller ett eller flera projekt, men du är inte medlem i dessa projekt och kan inte se dem.
 header:
   noProjectsFound: Inga projekt hittades
   account: Konto
-  pleaseChoose: Välj…
+  pleaseChoose: Vänligen välj…
 projectGroup:
   mainGroup: Huvudgrupp
   action:
@@ -162,6 +163,7 @@ rules:
       type: Typ
       status: Status
       actions: Åtgärder
+      empty: Inga fältregler hittades.
     createChooseType:
       title: Välj typ
       intro: Välj typ av fältregel du vill skapa. Tillgängliga typer används för olika fält och kan inte ändras för en fältregel efteråt.
@@ -186,6 +188,7 @@ rules:
         nothingToSave: Inget att spara
         savingFailed: Spara misslyckades
         savingFailedTooltip: Ändringarna kunde inte sparas. mosparo kommer att försöka automatiskt. Om problemet kvarstår, notera dina osparade ändringar innan du laddar om sidan, eftersom de kommer att gå förlorade.
+        duplicateValueTooltip: Duplicerat värde
       items:
         title: Poster
         type: Typ
@@ -397,6 +400,7 @@ rulePackage:
     refreshedAt: Uppfriskande vid
     updatedAt: Uppdaterad på
     actions: Åtgärder
+    empty: Inga regelpaket hittades.
   addChooseType:
     title: Välj typ
     intro: Välj vilken typ av regelpaket du vill lägga till. Du kan välja mellan automatiska och manuella typer. De automatiska typerna uppdaterar regelpaketet automatiskt, medan de manuella måste uppdateras med externa åtgärder eller verktyg.
@@ -505,6 +509,9 @@ rulePackage:
       upToDate: Uppdaterad
       tooSoon: För tidigt
       failed: Misslyckades
+      pleaseWait: Vänta…
+      importing: Importerar…
+      cleanup: Städar upp…
   delete:
     title: Ta bort regelpaketet %rulePackageName%
     confirm: Vill du verkligen ta bort regelpaketet %rulePackageName%?
@@ -531,6 +538,7 @@ submission:
     valid: Giltig
     verifiedAt: Verifierat
     actions: Åtgärder
+    empty: Inga inskickade formulär hittades.
   filter:
     dropdown: Filtrera listan över inskickade formulär
     options:
@@ -712,6 +720,29 @@ submission:
       submissionRules: Regler för inskickade formulär
       fieldRules: Fältregler
       total: Totalt
+    addValue:
+      title: Lägg till värde för regel
+      loading: Läser in formulär… Vänta…
+      summary:
+        field: 'Fält:'
+        value: 'Värde:'
+      options:
+        chooseOption: Vad vill du göra?
+        optionAddItemTitle: Lägg till i befintlig fältregel
+        optionAddItemDescription: Välj en av de befintliga fältreglerna och lägg till det valda värdet i den här fältregeln.
+        optionAddRuleTitle: Skapa en ny fältregel
+        optionAddRuleDescription: Skapa en ny fältregel och lägg till det valda värdet i den nya fältregeln.
+        addItemOptionTitle: 'Välj fältregeln som du vill lägga till det markerade värdet:'
+        addRuleOptionTitle: 'Välj regeltyp med vilken du vill skapa en ny regel:'
+      form:
+        newRule: Skapa en ny regel
+        existingRule: Lägg till i regel
+        newRuleItem: Lägg till ny regelpost
+      success:
+        newRule: Ny regel skapad
+        existingRule: Tillagd i regel
+        successNewRule: Den nya regeln skapades.
+        successNewRuleItem: Den nya regelposten lades till.
 settings:
   title: Projektinställningar
   backToSettings: Tillbaka till inställningar
@@ -789,6 +820,7 @@ settings:
         name: Namn
         priority: Prioritet
         actions: Åtgärder
+        empty: Inga ursprungsbaserade säkerhetsriktlinjer hittades.
       add:
         title: Lägg till riktlinje
       edit:
@@ -1011,6 +1043,7 @@ settings:
       translationKey: Grundtext
       text: Översatt text
       actions: Åtgärder
+      empty: Inga översättningar hittades.
     add:
       title: Lägg till översättning
     edit:
@@ -1177,6 +1210,9 @@ administration:
       title: Huvudinställningar
       form:
         mosparoName: Namn på anläggningen i Mosparo
+        mosparoUrl: Webbadress för mosparo-installationen
+        mosparoUrlHelp: Ange den absoluta webbadressen för din mosparo-installation. Webbadressen måste börja med https://.
+      warningUrlWebauthn: Webbadressen mosparo används för att ställa in lösenordsnyckel. Om du ändrar webbadressens värddator efter att en användare har ställt in en lösenordsnyckel, fungerar inte lösenordsnyckel längre. Det betyder att användaren inte längre kan logga in med lösenordsnyckel. En administratör måste återställa autentiseringsmetoden för dessa användare efteråt.
     localeSettings:
       title: Lokalinställningar
       form:
@@ -1260,6 +1296,7 @@ administration:
       user: Användare
       roles: Roller
       actions: Åtgärder
+      auth: Autentisering
     create:
       title: Skapa användare
     modify:
@@ -1275,9 +1312,16 @@ administration:
         successfullySaved: Användaren sparades.
         errorCreatingResetToken: 'Det fanns ett tekniskt fel när e-post skapades. Fel: %errorMessage%'
         errorSendingResetEmail: 'E-post med länken kunde inte skickas korrekt. Fel: %errorMessage%'
+      canManageProjectGroups: Kan hantera projektgrupper
+      infoWebauthnEmailWithLink: Eftersom du har valt lösenordsnyckel som autentiseringsmetod, kommer användaren att få ett e-postmeddelande med en länk för att registrera lösenordsnyckel för sitt konto.
+      oidcClient: OIDC-klient
+      info:
+        changeAuthenticationMethod: För att ändra autentiseringsmetoden, återställa lösenordet, tvåfaktorsautentiseringen eller lösenordsnyckelna, använd %linkStart% autentiseringsfunktionen %linkEnd%.
+        mosparoUrlNotConfigured: Webbadressen mosparo är inte inställd. För att skicka e-post, kommer webbadressen från din begäran att användas. Konfigurera webbadressen mosparo i de allmänna inställningarna.
     help:
       password: Lämna dessa fält tomma om det inte krävs någon ändring av lösenordet.
       canCreateProjects: Tillåter användaren att skapa nya projekt. En administratör kan alltid skapa projekt.
+      canManageProjectGroups: Tillåter användaren att hantera projektgrupperna. En administratör kan alltid hantera projektgrupper.
     delete:
       title: Ta bort användare %email%
       confirm: Vill du verkligen ta bort användaren %email%?
@@ -1286,6 +1330,43 @@ administration:
         successfullyDeleted: Användaren %email% togs bort.
         errorUserIsOwner: Användaren är ägare till minst ett projekt. Du kan inte radera ägare av projekt.
         errorDeleteNotAllowed: Du kan inte ta bort din användare.
+    action:
+      authentication: Autentisering
+    addChooseAuthSource:
+      title: Välj behörighetskälla
+      intro: Välj vilken autentiseringskälla du vill använda för den nya användaren. Du kan ändra autentiseringskällan senare.
+    authMethod:
+      title: Ändra autentiseringsmetod för användaren %email%
+      titleSimple: Ändra autentiseringsmetod
+      intro: Välj hur du vill ändra den valda användarens autentiseringsmetod.
+      option:
+        resetPassword:
+          label: Återställ lösenord för användare
+          intro: Återställ användarens lösenord antingen genom att ställa in ett nytt eller genom att skicka användaren ett återställ lösenordsmail.
+        reset2fa:
+          label: Återställ tvåfaktorsautentisering för användaren
+          intro: Inaktivera tvåfaktorsautentisering om användaren har förlorat åtkomsten till sin enhet.
+        resetWebauthn:
+          label: Återställ lösenord för användaren
+          intro: Ta bort lösenorden för den här användaren och antingen ställa in ett nytt lösenord för användaren eller skicka ett lösenord återställa e-post.
+        switchToOidc:
+          label: Byt till fjärr OIDC- källa
+          intro: Byt autentiseringskälla till en OIDC- identitetsleverantör. Användaren måste logga in med denna OIDC- identitetsleverantör efteråt.
+        changeOidcClient:
+          label: Ändra OIDC-identifikationsleverantör
+          intro: Ändra användarens OIDC-identitetsleverantör till en annan. Användaren måste logga in med denna nya OIDC-identitetsleverantör efteråt.
+        switchToLocal:
+          label: Byt till lokal behörighetskälla
+          intro: Ändra användaren till en lokal användare. Du måste antingen ange ett lösenord eller skicka ett e-postmeddelande om att återställa lösenordet.
+      message:
+        successfullySaved: Användarens auth metod sparades.
+        successfullyPasswordReset: Lösenordet återställdes.
+        successfullySentPasswordResetEmail: Lösenordsåterställningsmailen skickades till användaren.
+        successfullyWebauthnReset: Nyckelnyckelns autentisering återställdes.
+        successfullySwitchedToLocal: Användaren lyckades byta till lokal autentisering.
+        successfully2faReset: Användarens tvåfaktorsautentisering återställdes.
+        successfullyAuthMethodChanged: OIDC-identifikationsleverantören ändrades.
+        successfullySwitchedToOidc: Användaren har bytt till OIDC-autentisering.
   cronJobs:
     title: Cronjobb
     description: Anpassa cron-jobben för mosparo.
@@ -1504,6 +1585,91 @@ administration:
       submissions: Inskickat formulär
       executionTime: Tid för genomförande
       cleanupStatus: Status
+  authentication:
+    title: Behörighetsinställningar
+    description: Anpassa autentiseringsinställningarna och hantera OIDC-klienterna.
+    backToOverview: Tillbaka till behörighetsinställningar
+    generalSettings:
+      title: Allmänna inställningar
+      intro: Anpassa tillåtna autentiseringsmetoder och ytterligare säkerhetsfunktioner för autentisering.
+      action: Anpassa allmänna inställningar
+      password:
+        title: Krav på lösenord
+        intro: Ange minimikraven för ett lösenord som måste uppfyllas för att accepteras. Om du ändrar inställningarna, tvingas inte befintliga användare att ange ett nytt lösenord.
+        recommendation: mosparo följer NIST (SP 800-63B), brittiska NCSC och tyska BSI. Längd spelar mer än komplexitet, så mosparo kräver inte specifika teckentyper (som stora bokstäver, siffror eller specialtecken) och tvingar inte användare att ändra sina lösenord regelbundet. Båda reglerna leder till förutsägbara lösenord som användare måste skriva ner.
+      twoFactorAuthentication:
+        title: Tvåfaktorsautentisering
+      passkey:
+        title: Lösenordsnyckel
+      localAuthSource:
+        title: Lokal behörighetskälla
+      session:
+        title: Session
+      form:
+        passwordMinLength: Lösenordets minsta längd
+        passwordMinLengthHelp: Ange minsta längd på användarens lösenord.
+        passwordMinStrength: Lösenordets minsta styrka
+        passwordMinStrengthHelp: Ange den styrkasnivå som lösenordet måste ha. Det mäts med entropi, inte med fasta regler.
+        blockCompromised: Blockera kompromissade lösenord
+        blockCompromisedHelp: Om aktiverad, kommer mosparo att använda API:et för HaveIBeenPwned.com för att verifiera kompromissade lösenord. Om det finns en matchning, avböjs lösenordet.
+        enforceTwoFactorAuthentication: Verkställ tvåfaktorsautentisering
+        enforceTwoFactorAuthenticationHelp: Förstärk att varje lokal användare med ett lösenord ställer in tvåfaktorsautentisering vid sin första eller nästa inloggning. Användare som autentiserar med lösenordsnyckel är inte skyldiga att ställa in tvåfaktorsautentisering.
+        enforcePasskeyAuthentication: Tvinga autentisering av lösenordsnyckel
+        enforcePasskeyAuthenticationHelp: Tvinga att varje lokal användare ställer in lösenordsautentisering på sin första eller nästa inloggning.
+        disableLocalAuthSource: Inaktivera lokal behörighetskälla
+        disableLocalAuthSourceHelp: Inaktivera den lokala användardatabasen. Alla användare måste använda en OIDC- klient för att autentisera.
+        maxSessionDuration: Maximal sessionstid
+        maxSessionDurationHelp: Definierar den maximala sessionstiden mellan 5 och 1440 minuter (24 timmar). Efter denna tid avslutas sessionen, även om användaren är aktiv. Startpunkten för sessionen är den tidpunkt då användaren loggade in.
+      message:
+        savedSuccessfully: De allmänna behörighetsinställningarna sparades.
+    oidcClient:
+      title: OIDC-klienter
+      intro: Om du vill använda OIDC för att autentisera i mosparo, konfigurera din OIDC-klient och byt autentiseringsmetod för användarna.
+      availableClients: '%numberOfConfigured% för Max %numberOfMaxClients%-klienter'
+      list:
+        name: Namn
+        status: Status
+        users: Användare
+        actions: Åtgärder
+      add:
+        title: Lägg till OIDC- klient
+      modify:
+        title: Ändra OIDC-klienten %name%
+      form:
+        enabled: Aktiverad
+        enabledHelp: Om klienten är inaktiverad kan användarna inte logga in med den här klienten.
+        name: Namn
+        alias: Alias
+        aliasHelp: 'aliaset används i webbadressen för omdirigering. Tillåtna tecken: A-Z, a-z, 0-9, understreck (_) och bistreck (-).'
+        wellKnownUrl: Välkänd webbadress
+        wellKnownUrlHelp: Webbadressen måste börja med https://
+        clientId: Kund- id
+        clientSecret: Hemlig kund
+        clientSecretHelp: Om du inte vill ändra hemligheten, lämna fältet tomt.
+        iconUrl: Ikonadress
+        iconUrlHelp: Ikonen visas på knappen på inloggningssidan för att göra det lättare för användaren att identifiera rätt klient. Webbadressen måste börja med https://
+        additionalSettings: Ytterligare inställningar
+        identifierProperty: Egenskap för identifierare
+        identifierPropertyHelp: mosparo använder e-postadressen som identifierare. Om din OIDC-identifikationsleverantör använder ett annat fält än `email` eller `email` är inte tillgänglig, ange namnet på identitets egenskapen här.
+        assumeEmailVerified: Anta att e-post verifieras
+        assumeEmailVerifiedHelp: mosparo använder e-postadressen för att hitta användaren vid första inloggningen. Vissa identitetsleverantörer bekräftar inte att e-postadressen är verifierad. Aktivera alternativet endast om användarna inte kan ändra sin e-postadress i identitetsleverantören själv. Annars kan en användare ta över ett annat konto genom att ange sin e-postadress.
+        enableRetrieveUserInfo: Hämta användarinformation från slutmålet för användarinfo
+        enableRetrieveUserInfoHelp: Om aktiverad, hämtar mosparo användarinformationen från slutpunkten för användarinfo. Det här är det normala flödet, men för vissa OIDC- identitetsleverantörer måste detta inaktiveras.
+        additionalScopes: Ytterligare tillämpningsområde
+        additionalScopesHelp: Vid behov kan du ange ytterligare omfattningar som mosparo begär. Lägg till varje omfattning separat.
+        redirectUrl: Omdirigera webbadress
+        redirectUrlPlaceholder: Ange först aliaset.
+        requiredScopes: Tillämpningsområde
+      delete:
+        title: Ta bort OIDC-klienten %name%
+        confirm: Vill du verkligen ta bort OIDC-klienten %name%?
+      action:
+        add: Lägg till
+      message:
+        maxNumberOfClients: Du har nått det maximala antalet klienter och kan inte lägga till nya.
+        successfullySaved: OIDC-klienten %name% sparades.
+        successfullyDeleted: OIDC-klienten %name% togs bort.
+        oidcClientHasUsers: OIDC-klienten %name% har tilldelat användaren den. Byt användare till en annan autentiseringskälla eller metod först.
 downloadCheck:
   cardTitle: Internetanslutning
   intro: mosparo kräver ingen utgående internetanslutning. Om en anslutning finns kontrollerar mosparo automatiskt om det finns uppdateringar genom att hämta versionsfilen från mosparos webbplats. En aktiv internetanslutning behövs också för att hämta uppdateringar, GeoIP2-databaser och regelpaket.
@@ -1533,6 +1699,8 @@ account:
       oldPassword: Gammalt lösenord
     message:
       successfullyChanged: Ditt lösenord ändrades.
+    introChange: Ange dina gamla och nya lösenord nedan.
+    introNoPasswordSet: Ditt konto har ännu inte ett lösenord. Ange ditt personliga lösenord.
   twoFactor:
     action:
       configure: Anpassa
@@ -1545,28 +1713,89 @@ account:
       intro: Skanna denna QR-kod med din autentiseringsapp på din smartphone. Du kan använda Google Authenticator, Microsoft Authenticator eller liknande appar.
       textManually: Istället för att skanna QR-koden kan du skriva in följande kod manuellt i autentiseringsappen.
       qrCodeAlt: Denna bild visar QR-koden, som du måste skanna med din autentiseringsapp på din smartphone.
+      title: Ställ in tvåfaktorsautentisering
+      enforced: Denna mosparo-installation kräver tvåfaktorsautentisering för användare med lösenord. För att använda ditt konto måste du ställa in tvåfaktorsautentisering.
     backupCodes:
       title: Säkerhetskopieringskoder
       intro: Spara dessa koder på en säker plats. Om du har förlorat åtkomst till din enhet kan du logga in med dessa backup-koder.
       infoResetBackupCodes: Du kan använda varje säkerhetskopia kod bara en gång. Du bör återställa säkerhetskopia koder, så snart du var tvungen att använda en.
     message:
       successfullyDisabled: tvåfaktorsautentisering inaktiverades för ditt konto.
+    title: Tvåfaktorsautentisering
+    description: Anpassa tvåfaktorsautentisering för ditt konto.
+    status:
+      intro: Ditt konto är skyddat med tvåfaktorsautentisering.
+    verify:
+      title: Verifiera tvåfaktorsautentisering
+      intro: Ange koden som är synlig i autentiseringsappen i fältet nedan och verifiera inställningen.
+      invalidCode: Koden du skrev in är ogiltig. Ange en giltig kod.
+  message:
+    accountHasPasskeysSetUp: Ditt konto är konfigurerat med lösenordsnyckel. Du kan inte ändra ditt lösenord eller aktivera tvåfaktorsautentisering.
+    authSourceIsNotLocal: Ditt konto är inte ett lokalt konto. Därför kan du inte ändra ditt lösenord, aktivera tvåfaktorsautentisering eller ställa in lösenordsnyckel.
+  webauthn:
+    title: Lösenordsnyckel
+    description: Få tillgång till ditt konto med din personliga lösenordsnyckel.
+    action:
+      configure: Anpassa
+      setup: Ställ in lösenordsnyckel
+    setup:
+      title: Ställ in autentisering av lösenordsnyckel
+      intro: lösenordsnyckel är en modern och säker metod för att autentisera dig själv med ditt konto. Istället för att använda ett lösenord, behöver du din lösenordsnyckel för att autentisera.
+      enforced: Denna mosparo-installation upprätthåller säker autentisering med en lösenordsnyckel. För att använda ditt konto måste du konfigurera minst en lösenordsnyckel.
+      hintPassword: För att säkra ditt konto tas ditt kontos lösenord bort så snart du har konfigurerat din första lösenordsnyckel.
+    manage:
+      intro: Du kan komma åt ditt konto med hjälp av de lösenordsnycklar som listas nedan. Du kan lägga till så många lösenordsnyckel som du vill.
+      actions:
+        addAdditionalKey: Lägg till ytterligare lösenordsnyckel
+      list:
+        name: Namn
+        id: 'ID:'
+      addKey:
+        title: Lägg till lösenordsnyckel
+        loading: Vänta, förbered lösenordsnyckel.
+        form:
+          name: Lösenordsnyckelns namn
+          nameHelp: Det här namnet är bara relevant för dig att identifiera nyckeln. Det kan vara allt som identifierar nyckeln för dig.
+          namePlaceholder: Min nyckel
+          nameEmpty: Ange ett namn på din lösenordsnyckel.
+      deleteKey:
+        title: Ta bort lösenordsnyckel %keyName%
+        confirm: Vill du verkligen ta bort lösenordsnyckel %keyName%?
+        infoUndo: Du kan inte längre logga in i mosparo med denna nyckel efteråt. Du kan inte ångra denna process.
+        infoLastPasskey: Eftersom det här är din sista lösenordsnyckel, kommer ditt konto att bytas till lösenordsbaserad autentisering. Ange ett nytt lösenord i formuläret efteråt.
+        infoLastPasskeyEnforced: Eftersom detta är din sista lösenordsnyckel och denna mosparo installation är att genomdriva lösenordsnyckel, måste du konfigurera en ny efter att ha tagit bort denna innan du kan fortsätta med mosparo.
+      message:
+        keySuccessfullyAdded: Den nya lösenordsnyckeln har lagts till. Du kan nu logga in med den här nya nyckelnyckeln.
+        keySuccessfullyDeleted: lösenordsnyckeln togs bort. Du kan inte längre logga in med lösenordsnyckel.
 security:
   login:
     title: Logga in
     youAreLoggedIn: Du är inloggad som %username%.
     emailLabel: E-postadress
     passwordLabel: Lösenord
+    loading: '- Jag autentiserar…'
+    warningInvalidUrl: Du begärde inloggningsformuläret med fel URL. lösenordsnyckel- och OIDC-autentisering är inte tillgänglig. Använd länken nedan för att gå över till rätt URL.
   logout:
     title: Logga ut
   forgotPassword:
     title: Glömt lösenord
   twoFactor:
     title: Tvåfaktorsautentisering
+    intro: Ange koden från din tvåfaktors-autentiseringsapp.
   noAccess:
     title: Ingen tillgång
   notFound:
     title: Hittades inte
+  reauthentication:
+    title: Återinsättning
+    intro: Du vill utföra en viktig funktionalitet. Eftersom du loggade in för länge sedan, vänligen reautenticera dig själv för att se till att du är kontoinnehavare.
+    loading: Börjar autentisering... vänta…
+  oidc:
+    errorMessages:
+      oidcResponseWithoutCodeOrState: Autentisering med leverantören avbröts eller misslyckades.
+      emailAddressNotVerified: Den mottagna e-postadressen är inte verifierad.
+      oidcDidNotReturnEmailAddress: OIDC-identifikationsleverantören returnerade inte någon e-postadress.
+      noUserFound: Ingen användare hittades. Kontakta en administratör.
 password:
   backToLogin: Tillbaka till inloggning
   request:
@@ -1575,6 +1804,8 @@ password:
     action: Skicka e-post om återställ lösenord
     form:
       email: E-post
+    message:
+      notAvailable: Återställ lösenordsfunktionen är inte tillgänglig. Kontakta administratören.
   email:
     subject: Din begäran om återställing av lösenord
     greeting: Hi!
@@ -1595,10 +1826,12 @@ password:
     error:
       tokenNotFound: Inget återställ lösenordstecken hittades i webbadressen eller i sessionen.
       errorOccurred: Det gick inte att validera din begäran om återställning. %error%
+      errorUserCantChangePassword: Du kan till exempel inte ändra lösenordet för din användare, eftersom din användare inte är en lokal användare.
   form:
     password: Lösenord
     newPassword: Nytt lösenord
     repeatPassword: Upprepa lösenord
+  recommendation: Ditt lösenord kräver åtminstone %minLength%- tecken. Fler tecken gör ditt lösenord starkare. Du kan använda flera slumpvis valda ord, till exempel 4 - 6 ord, delade med ett mellanslag. Använd inte en riktig mening, ett citat eller något som är välkänt. Du kan använda specialtecken, men du behöver inte.
 action:
   back: Tillbaka
   add: Lägg till
@@ -1636,6 +1869,12 @@ action:
   goToRulePackage: Gå till regelpaketet
   goToRulePackages: Gå till regelpaket
   retry: Försök igen
+  continue: Fortsätt
+  addToRule: Lägg till i regel
+  addPasskey: Lägg till lösenordsnyckel
+  authenticateWithPassword: Autentisera med lösenord
+  authenticateWithPasskey: Autentisera dig med lösenordsnyckel
+  authenticateWithOidc: Logga in med %name%
 general:
   pleaseWait: Vänta…
   areYouSure: Är du säker?
@@ -1754,6 +1993,8 @@ setup:
       subtitleCreateYourUser: Skapa din användare
       emailAddress: E-postadress
       password: Lösenord
+      url: Webbadress för mosparo-installationen
+      urlHelp: Ange den absoluta webbadressen för din mosparo-installation. Webbadressen måste börja med https://.
   install:
     title: Anläggningen är färdig
     description: Installationen har slutförts. Du kan nu logga in med din användare.
@@ -1784,6 +2025,7 @@ unit:
   hashesPerSecondShort: Hashvärden/s
   submission: Inskickat formulär
   submissions: inskickade formulär
+  characters: Tecken
 unitHelp:
   inSeconds: På några sekunder
 languageSource:
@@ -1853,3 +2095,37 @@ tooltip:
   privateKey: Privat nyckel
   deleted: Utgår
   apiDebugModeEnabled: API-felsökningsläge är aktiverat
+gridTable:
+  pageSize: '%number% poster per sida'
+  previous: Föregående
+  next: Nästa
+  noItemsAvailable: Inga data hittades eller tillgängliga.
+authSource:
+  local:
+    label: Lokalt
+    description: Användaren kommer att läggas till i din lokala mosparo-databas och kommer att använda sitt lokalt lagrade lösenord eller lösenordsnyckel för att autentisera.
+  remoteOidc:
+    label: Extern (OIDC)
+    description: Användaren autentiserar med en OIDC-identifikationsleverantör. För att autentisera måste användaren logga in på identitetsleverantören.
+authMethod:
+  password:
+    title: Lösenord
+  webauthn:
+    title: Lösenordsnyckel
+  oidc:
+    title: OIDC
+  2fa:
+    title: Tvåfaktorsautentisering
+passwordForm:
+  strength:
+    label: Styrka
+    none: Inget
+    weak: Svag
+    fair: Godtagbar
+    good: Bra
+    strong: Stark
+  hints:
+    hintLength: '%count% fler tecken behövs'
+    hintStrength: Ditt lösenord är för svagt. Lägg till fler tecken.
+webauthn:
+  notAvailableBecauseUrlMissing: Nyckelnyckelautentisering är inte tillgänglig eftersom en viktig inställning saknas. Webbadressen för mosparo-installationen är inte inställd i de allmänna inställningarna.
