@@ -1,5 +1,5 @@
 project:
-  backToList: Tillbaka till projektlistan
+  backToList: Tillbaka till projekt
   infoNoProjectAvailable: Inga projekt tillgängliga
   title: Projekt
   list:
@@ -28,12 +28,12 @@ project:
   create:
     title: Skapa projekt
     message:
-      successfullyCreatedAndConfigured: Det nya projektet skapades och konfigurerades.
+      successfullyCreatedAndConfigured: Det nya projektet skapades och konfigurerades framgångsrikt.
   createWizard:
     design:
       title: Välj design
-      infoAdvancedMode: Efter guiden kan du växla till avancerat eller osynligt läge i designinställningarna. Det avancerade läget ger fler inställningar.
-      introStartWizard: Ditt projekt skapades. För att börja använda den, välj design och fortsätt.
+      infoAdvancedMode: Efter guiden kan du växla till det avancerade eller osynliga läget i designinställningarna. Det avancerade läget låter dig anpassa designen exakt till din webbplats, medan det osynliga läget inte kommer att visa en synlig mosparo-ruta.
+      introStartWizard: Ditt projekt skapades framgångsrikt. För att börja använda den, välj design och fortsätt.
     security:
       title: Aktivera säkerhetsfunktioner
       introSecurity: Välj de säkerhetsfunktioner du vill aktivera.
@@ -96,7 +96,7 @@ project:
 header:
   noProjectsFound: Inga projekt hittades
   account: Konto
-  pleaseChoose: Välj…
+  pleaseChoose: Vänligen välj…
 projectGroup:
   mainGroup: Huvudgrupp
   action:
